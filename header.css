@@ -18,11 +18,13 @@
   letter-spacing: -.035em;
   visibility: hidden;
   opacity: 0;
-  transform: translateY(-8px);
   pointer-events: none;
-  transition: opacity .4s ease, transform .4s ease, visibility .4s;
+  transition: opacity .4s ease, visibility .4s;
 }
-.intro-complete .site-header { visibility: visible; opacity: 1; transform: none; }
+.intro-complete .site-header { visibility: visible; opacity: 1; }
+/* Each card moves by itself. A transform on the header would re-anchor the fixed name bar to it. */
+.header-bar, .booking-bar, .benefits-card, .header-utilities { translate: 0 -8px; transition: translate .4s ease; }
+.intro-complete :is(.header-bar, .booking-bar, .benefits-card, .header-utilities) { translate: none; }
 .site-header [hidden], .header-scrim[hidden] { display: none !important; }
 .site-header button, .site-header a { -webkit-tap-highlight-color: transparent; }
 .site-header button {
