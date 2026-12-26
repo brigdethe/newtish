@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+
+# Not used by the page
+assets/onion-mono.woff2
+assets/bodoni-moda.ttf
+assets/Bodoni-Moda-OFL.txt
+preview.png
+previews/

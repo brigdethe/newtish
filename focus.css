@@ -1,0 +1,17 @@
+/* A white panel with a cream foot: headline behind the hotel, which is cut from the night photograph by
+   assets/tisha-night-mask.svg. Sizes follow the reference at 1440px (1108px tall). */
+.focus-section { position: relative; margin-top: -1px; background: #fff; color: #0c436a; font-family: Display,Arial,sans-serif; }
+.focus-panel { position: relative; isolation: isolate; overflow: hidden; height: 76.944444vw; border-radius: 0 0 var(--focus-radius,40px) var(--focus-radius,40px); background: linear-gradient(#fff 46%,#f1efe9 64%,var(--paper) 84%); }
+.focus-title { position: absolute; z-index: 1; top: 8.7vw; left: 0; right: 0; margin: 0; text-align: center; color: #0c436a; font-size: 7.638889vw; line-height: .909091; font-weight: 500; letter-spacing: -.05em; transform: translate3d(0,var(--focus-title-shift,0px),0); }
+.focus-title > span, .focus-title em { display: block; white-space: nowrap; }
+.focus-title em { color: #b5743a; font-family: Georgia,'Times New Roman',serif; font-weight: 400; line-height: 1; }
+.focus-word { display: inline-block; }
+.focus-scene { position: absolute; z-index: 2; inset: 0; transform: translate3d(0,var(--focus-scene-shift,0px),0); pointer-events: none; }
+.focus-hotel { position: absolute; display: block; left: 15.277778vw; bottom: -5.4vw; width: 69.444444vw; height: auto; max-width: none; -webkit-mask: url('assets/tisha-night-mask.svg?v=4') 0 0 / 100% 100% no-repeat; mask: url('assets/tisha-night-mask.svg?v=4') 0 0 / 100% 100% no-repeat; }
+@media (max-width: 767px) {
+  .focus-panel { height: 137vw; }
+  .focus-title { top: 24vw; font-size: 10vw; line-height: 1; }
+  .focus-hotel { left: -4vw; width: 108vw; bottom: -8.4vw; }
+}
+/* Overlap by a pixel so the page colour cannot show between two white sections. */
+.focus-section + .page-end { position: relative; margin-top: -1px; }

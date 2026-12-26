@@ -1,0 +1,28 @@
+/* Scroll-linked and micro interactions. motion.js adds .has-motion only when the visitor
+   has not asked for reduced motion, so without it the page simply stays still. */
+.has-motion .tour-photo { overflow: hidden; }
+.has-motion .tour-photo img { height: 112%; transform: translate3d(calc(var(--slot,0) * -22%),var(--tour-drift,-5%),0); }
+.has-motion .tour-panel h2, .has-motion .tour-panel p, .has-motion .tour-panel .tour-explore { opacity: 0; translate: 0 22px; transition: opacity .3s ease,translate .3s ease,background-color .35s ease; }
+.has-motion .tour-section:not(.is-waiting) .tour-panel.is-current :is(h2,p,.tour-explore) { opacity: 1; translate: 0 0; transition: opacity .7s ease var(--wait,0s),translate .9s cubic-bezier(.22,.68,0,1.01) var(--wait,0s),background-color .35s ease; }
+.has-motion .tour-panel h2 { --wait: .12s; }
+.has-motion .tour-panel p { --wait: .2s; }
+.has-motion .tour-panel .tour-price { --wait: .3s; }
+.has-motion .tour-panel .tour-explore { --wait: .38s; }
+.has-motion .tour-number { transform-origin: 0 50%; transition: opacity .25s ease,scale .5s cubic-bezier(.22,.68,0,1.01); }
+.has-motion .tour-number[aria-current="true"] { scale: 1.35; }
+
+.motion-word { display: inline-block; }
+.room-choice-surface { transform-origin: 50% 100%; }
+.has-motion .room-number { transform-origin: 0 90%; }
+.has-motion .room-choice { transition: opacity .4s ease; }
+.has-motion .room-choices:has(input:checked) .room-choice:not(:has(input:checked)):not(:hover) { opacity: .6; }
+
+.has-motion .spaces-slide { scale: calc(1 - min(max(var(--slot,0),-1 * var(--slot,0)),1) * .05); }
+.has-motion .focus-hotel { filter: brightness(var(--focus-light,1)); }
+
+.has-motion .contact-field::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--footer-blue); transform: scaleX(0); transform-origin: right; transition: transform .6s cubic-bezier(.22,.68,0,1.01); }
+.has-motion .contact-field:focus-within::after { transform: scaleX(1); transform-origin: left; }
+.has-motion .footer-wordmark > span { display: inline-flex; overflow: hidden; padding: .06em 0 .12em; white-space: pre; }
+
+.drag-cursor { position: fixed; z-index: 14; left: -38px; top: -38px; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #fff; color: #0c436a; box-shadow: 0 8px 30px #0003; font: 500 13px/1 Display,Arial,sans-serif; letter-spacing: -.025em; pointer-events: none; opacity: 0; }
+@media (max-width: 767px) { .has-motion .spaces-slide { scale: none; } }

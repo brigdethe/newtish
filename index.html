@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#dcd9ce"><title>Tisha Hotel — Welcome</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css?v=photos-2"><link rel="stylesheet" href="header.css?v=photos-1"><link rel="stylesheet" href="footer.css?v=photos-2"><link rel="preload" as="image" href="assets/hotel-chandelier.jpg"><link rel="preload" as="image" href="assets/hotel-stairs.jpg"><link rel="preload" as="image" href="assets/hotel-lights.jpg"><link rel="stylesheet" href="hover.css?v=1"><link rel="stylesheet" href="about.css?v=11"><link rel="stylesheet" href="tour.css?v=5"><link rel="stylesheet" href="rooms.css?v=11"><link rel="stylesheet" href="spaces.css?v=6"><link rel="stylesheet" href="focus.css?v=9"><link rel="stylesheet" href="motion.css?v=2"></head>
+<body>
+<button class="header-scrim" id="header-scrim" aria-label="Close open panel" tabindex="-1" hidden></button>
+<header class="site-header" id="site-header" aria-label="Tisha Hotel navigation and booking" aria-hidden="true" inert>
+  <div class="header-left">
+    <div class="header-bar header-surface">
+      <a class="header-name" href="./" aria-label="Tisha Hotel home">Tisha Hotel</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="hotel-menu"><span></span><span></span><span></span></button>
+    </div>
+    <nav class="hotel-menu header-surface" id="hotel-menu" aria-label="Hotel menu" hidden><div class="menu-body">
+      <p class="menu-eyebrow">Welcome to Tisha Hotel</p>
+      <div class="menu-stays">
+        <button class="menu-image menu-image-stay" data-action="dates"><span>Book your stay</span></button>
+        <button class="menu-image menu-image-hotel" data-topic="hotel"><span>Our hotel</span></button>
+        <button class="menu-image menu-image-visit" data-topic="arrival"><span>Your visit</span></button>
+      </div>
+      <div class="menu-links"><button data-about-link>About Tisha</button><button data-action="guest">Guest information</button><button data-action="support">Contact & support</button></div>
+      <div class="menu-foot"><span>English</span><button data-topic="booking">Booking information</button></div>
+    </div></nav>
+    <div class="booking-bar header-surface" aria-label="Plan your stay">
+      <button class="booking-property" id="book-stay" data-action="dates" aria-expanded="false" aria-controls="booking-calendar"><span class="booking-label">Book a stay</span><span class="booking-value">Tisha Hotel</span></button>
+      <div class="booking-guests"><span class="booking-label" id="guests-label">Guests</span><div class="guest-counter" role="group" aria-labelledby="guests-label"><button id="guest-minus" aria-label="Remove a guest" disabled>−</button><output id="guest-count" aria-live="polite">1</output><button id="guest-plus" aria-label="Add a guest">+</button></div></div>
+      <button class="booking-dates" id="dates-toggle" data-action="dates" aria-expanded="false" aria-controls="booking-calendar"><span class="booking-label">Dates</span><span class="booking-value" id="dates-summary">Check in – Out</span></button>
+    </div>
+    <section class="calendar-panel header-surface" id="booking-calendar" aria-label="Choose your stay dates" hidden>
+      <p class="panel-eyebrow" id="calendar-instruction" aria-live="polite">When would you like to stay?</p>
+      <div class="calendar-heading"><button id="month-previous" class="calendar-nav" aria-label="Previous month">Prev</button><h2 id="calendar-month"></h2><button id="month-next" class="calendar-nav" aria-label="Next month">Next</button></div>
+      <div id="calendar-grid"></div>
+      <div class="calendar-selection" id="calendar-selection" hidden><span id="selected-stay"></span><button id="dates-clear">Clear dates</button></div>
+      <div class="calendar-bottom"><button class="availability-button" id="check-availability" disabled>Check availability </button></div>
+    </section>
+    <section class="benefits-card header-surface" id="benefits-card" aria-label="Booking with Tisha"><div class="benefits-heading"><p>Booking with Tisha</p><button class="text-link" data-topic="booking">Read more</button></div><ul class="booking-benefits"><li>Direct booking assistance</li><li>Cash & mobile money payments</li><li>Help planning your arrival</li></ul></section>
+    <section class="header-detail header-surface" id="header-detail" aria-labelledby="detail-title" hidden><div class="detail-top"><span class="panel-eyebrow">Tisha Hotel</span><button id="detail-close" class="panel-close" aria-label="Close information">×</button></div><h2 id="detail-title"></h2><div id="detail-body"></div></section>
+  </div>
+  <div class="header-right">
+    <div class="header-utilities"><button class="utility-pill guest-pill" id="guest-hub" data-action="guest" aria-expanded="false" aria-controls="guest-panel">Guest Hub</button><button class="utility-pill support-pill" id="guest-support" data-action="support" aria-expanded="false" aria-controls="support-panel"><i aria-hidden="true"></i>Guest support</button></div>
+    <section class="utility-panel header-surface" id="guest-panel" aria-labelledby="guest-panel-title" hidden><div class="detail-top"><span class="panel-eyebrow">Make yourself at home</span><button class="panel-close" data-close-panel aria-label="Close Guest Hub">×</button></div><h2 id="guest-panel-title">Your stay at Tisha.</h2><p>Everything starts with a warm welcome. Find help with your booking and your arrival.</p><div class="utility-links"><button data-topic="booking">Booking information </button><button data-topic="arrival">Before you arrive </button><button data-action="support">Get help with your stay </button></div><p class="panel-footnote">For details about a confirmed stay, refer to your booking confirmation.</p></section>
+    <section class="utility-panel header-surface" id="support-panel" aria-labelledby="support-panel-title" hidden><div class="detail-top"><span class="panel-eyebrow">Here to help</span><button class="panel-close" data-close-panel aria-label="Close guest support">×</button></div><h2 id="support-panel-title">How can we help?</h2><p>Choose what you need help with.</p><div class="utility-links"><button data-action="dates">Planning a booking </button><button data-topic="arrival">Arrival & departure </button><button data-topic="payments">Payment information </button></div><p class="panel-footnote">Already booked? Your confirmation includes the contact details for your stay.</p></section>
+  </div>
+</header>
+
+<main aria-label="Tisha Hotel introduction"><section class="stage">
+<div class="composition"><div class="image-box"><img class="image first" src="assets/hotel-chandelier.jpg" alt="Chandelier in the stairwell of Tisha Hotel"><div class="reveal second"><img class="image" src="assets/hotel-stairs.jpg" alt="Staircase at Tisha Hotel"></div><div class="reveal third"><div class="hero-image"><img class="image" src="assets/hotel-lights.jpg" alt="Tisha Hotel at night, with light fanning across the walls"><div class="shade"></div></div></div></div>
+<div class="word onion" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 172.966 56" fill="none" class="text__hero" role="img" aria-label="Hotel"><path d="M163.753 54.384V1H171.966V54.384Z" fill="currentColor"></path><path d="M138.361 18.179Q143.631 18.179 147.703 20.54Q151.776 22.901 154.103 27.042Q156.43 31.183 156.43 36.521Q156.43 37.753 156.293 38.3H128.574Q129.122 42.407 132.133 44.905Q135.144 47.403 139.798 47.403Q143.084 47.403 145.513 46.103Q147.943 44.802 149.038 42.475L156.087 45.213Q154.171 49.867 149.859 52.433Q145.548 55 139.662 55Q133.913 55 129.498 52.639Q125.084 50.278 122.586 46.137Q120.087 41.996 120.087 36.589Q120.087 31.251 122.449 27.11Q124.81 22.97 128.951 20.574Q133.091 18.179 138.361 18.179ZM129.19 32.209H147.259Q146.437 29.266 144.042 27.521Q141.646 25.776 138.43 25.776Q135.213 25.776 132.783 27.521Q130.354 29.266 129.19 32.209Z" fill="currentColor"></path><path d="M97.776 8.46H105.989V18.795H116.049V25.913H105.989V41.106Q105.989 44.665 107.494 46.24Q109 47.814 112.217 47.814Q113.243 47.814 114.27 47.677Q115.297 47.54 116.118 47.335V54.179Q114.202 55 110.574 55Q97.776 55 97.776 41.722V25.913H90.726V18.795H97.776Z" fill="currentColor"></path><path d="M68.825 18.179Q72.726 18.179 76.148 19.616Q79.57 21.053 82.171 23.586Q84.772 26.118 86.243 29.437Q87.715 32.757 87.715 36.589Q87.715 40.354 86.243 43.707Q84.772 47.061 82.171 49.593Q79.57 52.125 76.148 53.563Q72.726 55 68.825 55Q64.924 55 61.502 53.563Q58.08 52.125 55.479 49.593Q52.878 47.061 51.407 43.707Q49.935 40.354 49.935 36.589Q49.935 32.757 51.407 29.437Q52.878 26.118 55.479 23.586Q58.08 21.053 61.502 19.616Q64.924 18.179 68.825 18.179ZM68.825 25.776Q65.882 25.776 63.487 27.213Q61.091 28.65 59.654 31.114Q58.217 33.578 58.217 36.589Q58.217 39.601 59.654 42.065Q61.091 44.529 63.487 45.966Q65.882 47.403 68.825 47.403Q71.768 47.403 74.163 45.966Q76.559 44.529 77.996 42.065Q79.433 39.601 79.433 36.589Q79.433 33.578 77.996 31.114Q76.559 28.65 74.163 27.213Q71.768 25.776 68.825 25.776Z" fill="currentColor"></path><path d="M1 2.711H9.487V24.27H33.51V2.711H41.996V54.384H33.51V32.004H9.487V54.384H1Z" fill="currentColor"></path></svg></div><div class="word studio" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 166.464 56" fill="none" class="text__hero" role="img" aria-label="Tisha"><path d="M149.038 18.179Q153.829 18.179 157.525 20.027Q161.221 21.875 163.342 25.057Q165.464 28.24 165.464 32.414V54.384H157.73L157.798 52.057Q157.798 50.346 156.361 50.346Q155.335 50.346 154.034 51.646Q150.681 55 145.616 55Q140.62 55 137.574 52.262Q134.529 49.525 134.529 45.144Q134.529 40.559 137.985 37.582Q141.441 34.605 147.943 33.51L157.456 31.935Q157.114 28.856 154.924 27.144Q152.734 25.433 149.106 25.433Q142.81 25.433 141.167 30.43L133.913 28.171Q135.35 23.517 139.388 20.848Q143.426 18.179 149.038 18.179ZM157.525 38.437 149.654 39.875Q142.673 41.106 142.673 44.802Q142.673 46.65 144.179 47.711Q145.684 48.772 148.217 48.772Q152.323 48.772 154.821 46Q157.319 43.228 157.525 38.437Z" fill="currentColor"></path><path d="M115.023 18.179Q120.909 18.179 124.125 21.875Q127.342 25.57 127.342 32.346V54.384H119.129V33.441Q119.129 29.608 117.179 27.35Q115.228 25.091 111.943 25.091Q108.384 25.091 106.262 27.555Q104.141 30.019 104.141 34.057V54.384H95.928V1H104.141V19.548Q104.141 21.395 105.578 21.395Q106.536 21.395 107.837 20.369Q110.848 18.179 115.023 18.179Z" fill="currentColor"></path><path d="M75.669 18.179Q80.939 18.179 84.395 20.437Q87.852 22.696 89.084 27.008L82.034 28.924Q80.46 24.886 75.669 24.886Q73.342 24.886 71.939 25.844Q70.536 26.802 70.536 28.445Q70.536 29.814 71.665 30.738Q72.795 31.662 75.327 32.209L78.749 32.962Q89.084 35.289 89.084 43.844Q89.084 49.046 85.456 52.023Q81.829 55 75.327 55Q69.646 55 65.951 52.605Q62.255 50.209 60.954 45.692L68.004 43.433Q68.962 45.76 70.947 47.027Q72.932 48.293 75.532 48.293Q78.065 48.293 79.536 47.198Q81.008 46.103 81.008 44.255Q81.008 40.901 75.738 39.738L72.589 39.053Q67.73 38.027 65.129 35.323Q62.529 32.62 62.529 28.582Q62.529 23.791 66.087 20.985Q69.646 18.179 75.669 18.179Z" fill="currentColor"></path><path d="M50.483 1.684Q52.536 1.684 53.973 3.053Q55.411 4.422 55.411 6.475Q55.411 8.46 53.973 9.863Q52.536 11.266 50.483 11.266Q48.43 11.266 46.992 9.863Q45.555 8.46 45.555 6.475Q45.555 4.422 46.992 3.053Q48.43 1.684 50.483 1.684ZM46.376 54.384V18.795H54.589V54.384Z" fill="currentColor"></path><path d="M1 2.711H40.217V10.513H25.023V54.384H16.536V10.513H1Z" fill="currentColor"></path></svg></div></div>
+</section><p class="sr-only" role="status" id="status">Loading Tisha Hotel introduction</p></main>
+<section class="about-section" id="about" aria-labelledby="about-title" inert aria-hidden="true">
+  <h2 class="about-title" id="about-title">Tisha is a hotel in Asuaba, next to Adeiso, for guests who want the ease of being at home and someone at the front desk whenever they need them.</h2>
+  <div class="about-row">
+    <p class="about-heading" id="about-heading">What every stay comes with</p>
+    <ul class="about-cards" tabindex="0" aria-labelledby="about-heading">
+      <li class="about-card"><div class="about-photo" style="--focus:4%"><img src="assets/master-room.jpg" width="1080" height="810" alt="Fridge beside full-length teal curtains in a Tisha room" draggable="false" loading="lazy"></div><h3>In your room</h3><p>Free WiFi, DStv and a fridge stocked with drinks, ready when you walk in.</p></li>
+      <li class="about-card"><div class="about-photo" style="--focus:48%"><img src="assets/hotel-reception.jpg" width="1080" height="810" alt="Wooden reception desk in front of a green wall" draggable="false" loading="lazy"></div><h3>At the front desk</h3><p>Reception is open day and night, so late arrivals are no trouble.</p></li>
+      <li class="about-card"><div class="about-photo" style="--focus:50%"><img src="assets/hotel-stairs.jpg" width="1400" height="1867" alt="Polished black staircase with glass railings" draggable="false" loading="lazy"></div><h3>Coming and going</h3><p>Check in from 2:00 PM and check out by 12:00 PM.</p></li>
+      <li class="about-card"><div class="about-photo" style="--focus:82%"><img src="assets/hotel-path.jpg" width="1080" height="810" alt="Wall light and palms beside the hotel at dusk" draggable="false" loading="lazy"></div><h3>Safe and settled</h3><p>Security and CCTV are on site around the clock.</p></li>
+      <li class="about-card"><div class="about-photo" style="--focus:80%"><img src="assets/hotel-lights.jpg" width="2400" height="1800" alt="Light fanning across the hotel wall at night" draggable="false" loading="lazy"></div><h3>Always on</h3><p>Our power supply is uninterrupted, day and night.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="tour-section" id="tour" aria-label="Room types at Tisha Hotel" aria-roledescription="carousel" inert aria-hidden="true">
+  <ul class="tour-photos">
+    <li class="tour-photo"><img src="assets/junior-room.jpg" width="1280" height="960" alt="Junior Suite with a double bed, wardrobe and teal curtains" draggable="false"></li>
+    <li class="tour-photo"><img src="assets/standard-room.jpg" width="1080" height="810" alt="Standard Room with a wooden bed, green armchair and marble-look floor" draggable="false" loading="lazy"></li>
+    <li class="tour-photo"><img src="assets/master-room.jpg" width="1080" height="810" alt="Master Room with a wide bed, fridge and full-length teal curtains" draggable="false" loading="lazy"></li>
+  </ul>
+  <div class="tour-shade" aria-hidden="true"></div>
+  <div class="tour-content">
+    <nav class="tour-numbers" aria-label="Choose a room type"><button class="tour-number" type="button" aria-label="1, Junior Suite">1</button><button class="tour-number" type="button" aria-label="2, Standard Room">2</button><button class="tour-number" type="button" aria-label="3, Master Room">3</button></nav>
+    <div class="tour-panels" aria-live="polite">
+      <div class="tour-panel is-current"><h2>Junior Suite</h2><div><p>Cozy and convenient, perfect for small families, with free WiFi, DStv and a minibar.</p><p class="tour-price">GH₵350 per night</p><button class="tour-explore" type="button" data-room-type="Junior Suite">Choose Dates</button></div></div>
+      <div class="tour-panel"><h2>Standard Room</h2><div><p>Everything for a pleasant stay, including free WiFi, DStv and a well-stocked minibar.</p><p class="tour-price">GH₵380 per night</p><button class="tour-explore" type="button" data-room-type="Standard Room">Choose Dates</button></div></div>
+      <div class="tour-panel"><h2>Master Room</h2><div><p>Extra space and comfort, with all our premium amenities for an exceptional stay.</p><p class="tour-price">GH₵450 per night</p><button class="tour-explore" type="button" data-room-type="Master Room">Choose Dates</button></div></div>
+    </div>
+    <button class="tour-step tour-prev" type="button" aria-label="Previous room type">Prev</button><button class="tour-step tour-next" type="button" aria-label="Next room type">Next</button>
+  </div>
+</section>
+<section class="room-section" id="stay-planner" aria-labelledby="room-title" inert aria-hidden="true">
+  <p class="room-eyebrow">Inquire now</p>
+  <h2 class="room-title" id="room-title">How many rooms<br>you need?</h2>
+  <fieldset class="room-choices"><legend class="sr-only">Choose the number of rooms</legend>
+    <label class="room-choice"><input type="radio" name="room-count" value="1"><span class="room-choice-surface"><span class="room-number">1</span><span class="room-caption">Single or Couple</span></span></label>
+    <label class="room-choice"><input type="radio" name="room-count" value="2"><span class="room-choice-surface"><span class="room-number">2</span><span class="room-caption">Family</span></span></label>
+    <label class="room-choice"><input type="radio" name="room-count" value="3"><span class="room-choice-surface"><span class="room-number">3</span><span class="room-caption">Large Family</span></span></label>
+    <label class="room-choice"><input type="radio" name="room-count" value="4+"><span class="room-choice-surface"><span class="room-number">4+</span><span class="room-caption">Team</span></span></label>
+  </fieldset>
+  <div class="room-next-slot"><button class="room-next" hidden>Choose Dates</button></div>
+</section>
+<section class="spaces-section" id="spaces" aria-labelledby="spaces-title" inert aria-hidden="true">
+  <h2 class="spaces-title" id="spaces-title">With various options, we offer <em>thoughtfully</em> designed spaces to cater to diverse needs and preferences</h2>
+  <div class="spaces-stage">
+    <div class="spaces-viewport" role="group" aria-roledescription="carousel" aria-label="Photographs of Tisha Hotel" tabindex="0">
+      <ul class="spaces-list">
+        <li class="spaces-slide"><img src="assets/hotel-day.jpg" width="1280" height="960" alt="Tisha Hotel by day, with a paved path and lawn" draggable="false" loading="lazy"></li>
+        <li class="spaces-slide"><img src="assets/hotel-chandelier.jpg" width="1100" height="1467" alt="Chandelier hanging in the stairwell" draggable="false" loading="lazy"></li>
+        <li class="spaces-slide"><img src="assets/standard-room-view.jpg" width="1280" height="960" alt="Standard Room seen from the bed, with a television, fridge and wardrobe" draggable="false" loading="lazy"></li>
+        <li class="spaces-slide"><img src="assets/hotel-whole-night.jpg" width="1080" height="607" alt="The whole of Tisha Hotel lit up at night" draggable="false" loading="lazy"></li>
+      </ul>
+    </div>
+    <div class="spaces-controls"><button class="spaces-control" type="button" data-spaces-prev aria-label="Previous image">Prev</button><button class="spaces-control" type="button" data-spaces-next aria-label="Next image">Next</button></div>
+    <p class="sr-only" id="spaces-status" role="status"></p>
+  </div>
+  <div class="spaces-lower">
+    <div class="spaces-copy"><p>Some guests come for a night, others stay a while. Tell us who is travelling and how long you need, and we’ll help you find the space that fits. At Tisha, no two stays are the same, so our priority is flexibility, comfort and a sense of belonging.</p></div>
+    <div class="spaces-action"><button class="spaces-inquire" type="button" aria-haspopup="dialog" aria-controls="enquiry-dialog">Inquire Now</button></div>
+  </div>
+</section>
+<section class="focus-section" id="focus" aria-labelledby="focus-title" aria-hidden="true">
+  <div class="focus-panel">
+    <h2 class="focus-title" id="focus-title"><span>Discover a hotel</span> <span>experience defined</span> <span>by quality, care and</span> <em>a focus on you</em></h2>
+    <div class="focus-scene">
+      <img class="focus-hotel" src="assets/tisha-night.jpg" width="1280" height="960" alt="Tisha Hotel with its lights on in the evening" loading="lazy">
+    </div>
+  </div>
+</section>
+<div class="page-end" id="page-end" inert aria-hidden="true">
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <h1 class="contact-title" id="contact-title"><em>Contact</em><span>Tisha</span></h1>
+    <form class="contact-form" id="contact-form">
+      <fieldset class="contact-kind"><legend class="sr-only">What would you like to share?</legend><label><input type="radio" name="kind" value="suggestion" checked><span>Suggestion</span></label><label><input type="radio" name="kind" value="complaint"><span>Complaint</span></label></fieldset>
+      <div class="contact-fields">
+        <label class="contact-field"><span>Name</span><input name="name" id="contact-name" autocomplete="name" required placeholder=" "></label>
+        <label class="contact-field"><span>Phone number</span><input name="phone" id="contact-phone" type="tel" autocomplete="tel" placeholder=" "></label>
+        <label class="contact-field"><span>E-mail</span><input name="email" id="contact-email" type="email" autocomplete="email" required placeholder=" "></label>
+        <label class="contact-field contact-comment"><span>Comment</span><textarea name="comment" id="contact-comment" rows="1" required placeholder=" "></textarea></label>
+      </div>
+      <div class="contact-form-bottom"><p>By clicking the Submit button you agree<br>to our <button type="button" class="inline-policy" data-footer-info="privacy">Privacy Policy</button> terms</p><button class="footer-button contact-submit" type="submit"><span>Submit</span></button></div>
+      <p class="contact-status" id="contact-status" role="status" hidden></p>
+    </form>
+  </section>
+  <footer class="footer-composition" aria-label="Tisha Hotel footer">
+    <div class="footer-blue">
+      <button class="footer-button footer-inquire" data-footer-enquire aria-haspopup="dialog" aria-controls="enquiry-dialog"><span>Inquire Now</span></button>
+      <nav class="footer-navigation" aria-label="Footer navigation"><button data-footer-action="dates">Book a stay</button><button data-footer-action="hotel">Our hotel</button><a href="#about">About Tisha</a><button data-footer-action="guest">Guest information</button><button data-footer-action="arrival">Your visit</button><a href="#contact">Contacts</a></nav>
+      <button class="footer-top" id="footer-top" aria-label="Back to top">Top</button>
+      <div class="footer-socials" aria-label="Social media">
+        <button aria-label="Facebook" data-footer-info="social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1 .4-2 2-2h2V1h-3c-4 0-6 2-6 6v2H6v4h3v8"/></svg></button>
+        <button aria-label="Instagram" data-footer-info="social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></button>
+        <button aria-label="TikTok" data-footer-info="social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3c.5 3 2 4 4 4v3a10 10 0 0 1-4-1v7a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3Z"/></svg></button>
+        <button aria-label="LinkedIn" data-footer-info="social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v11M5 4v.5M10 20V9h4v2c1-3 6-3 6 2v7M10 9h4"/></svg></button>
+        <button aria-label="Snapchat" data-footer-info="social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2l2-1 1 2-3 2c1 3 2 3 4 4l-3 1-1 2-3-1-2 1-2-1-3 1-1-2-3-1c2-1 3-1 4-4l-3-2 1-2Z"/></svg></button>
+        <button aria-label="YouTube" data-footer-info="social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg></button>
+      </div>
+      <div class="footer-legal"><p>© <span id="footer-year">2026</span> Tisha Hotel. All rights reserved.</p><button data-footer-info="privacy">Privacy Policy</button><span class="footer-signature">A warm welcome. A memorable stay.</span></div>
+    </div>
+    <div class="footer-photo" role="img" aria-label="The whole of Tisha Hotel lit up at night"><div class="footer-wordmark"><span>Tisha Hotel</span></div></div>
+  </footer>
+</div>
+<dialog class="enquiry-dialog page-end" id="enquiry-dialog" aria-labelledby="enquiry-title"><div class="enquiry-picture"><h2 class="contact-title" id="enquiry-title"><em>Inquire</em><span>now</span></h2></div><div class="enquiry-sheet"><button class="enquiry-close" id="enquiry-close" aria-label="Close enquiry">×</button><div id="enquiry-form-slot"></div></div></dialog>
+<dialog class="footer-dialog" id="footer-dialog" aria-labelledby="footer-dialog-title"><button class="footer-dialog-close" id="footer-dialog-close" aria-label="Close information">×</button><span class="footer-dialog-label">Tisha Hotel</span><h2 id="footer-dialog-title"></h2><div id="footer-dialog-body"></div></dialog>
+
+<script src="assets/gsap.min.js"></script><script src="assets/CustomEase.min.js"></script><script src="cloth.js?v=edge-1"></script><script src="calendar.js?v=smooth-1"></script><script src="header.js?v=about-2"></script><script src="image-wipe.js?v=1"></script><script src="app.js?v=photos-1"></script><script src="footer.js?v=motion-1"></script><script src="about.js?v=3"></script><script src="tour.js?v=2"></script><script src="spaces.js?v=2"></script><script src="focus.js?v=3"></script><script src="hover.js?v=1"></script><script src="motion.js?v=6"></script><script src="rooms.js?v=2"></script></body></html>

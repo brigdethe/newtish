@@ -1,0 +1,21 @@
+.roll-label { display: inline-flex; overflow: hidden; vertical-align: top; line-height: inherit; }
+.roll-char { position: relative; display: inline-block; white-space: pre; transform: translateY(0); transition: transform .55s cubic-bezier(.22,.68,0,1.01); transition-delay: calc(var(--char-index) * 9ms); }
+.roll-char::after { content: attr(data-char); position: absolute; top: 100%; left: 0; }
+.page-end .roll-label { line-height: 1.22; }
+.footer-navigation .roll-label { line-height: 1.08; }
+.roll-icon { display: inline-block; width: 16px; height: 16px; overflow: hidden; vertical-align: middle; line-height: 0; }
+.roll-icon-track { display: block; position: relative; height: 100%; transform: translateY(0); transition: transform .55s cubic-bezier(.22,.68,0,1.01); }
+.roll-icon-track > svg { display: block; }
+.roll-icon-track > .roll-icon-copy { position: absolute; top: 100%; left: 0; }
+.roll-menu-window { display: block; overflow: hidden; width: 15px; height: 14px; }
+.roll-menu-glyph { display: flex; flex-direction: column; gap: 5px; width: 15px; height: 14px; }
+@media (hover: hover) {
+  .has-roll:not(:disabled):not(:has(input:disabled)):hover .roll-char,
+  .has-roll:not(:disabled):hover .roll-icon-track { transform: translateY(-100%); }
+}
+.has-roll:not(:disabled):focus-visible .roll-char,
+.has-roll:has(> input:focus-visible) .roll-char,
+.has-roll:not(:disabled):focus-visible .roll-icon-track { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  .roll-char,.roll-icon-track { transition: none !important; transform: none !important; }
+}
