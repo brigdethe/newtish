@@ -14,13 +14,13 @@ export const site = {
   map: "https://maps.google.com/?q=Tisha+Hotel+Asuaba",
 };
 
-export interface Floor { button: string; name: string; caption: string; image: string }
+export interface Floor { name: string; caption: string; image: string }
 export const floors: Floor[] = [
-  { button: "0", name: "Tisha Hotel", caption: "A comfortable hotel in Asuaba, next to Adeiso. Press a floor.", image: media.liftLobby },
-  { button: "1", name: "Rooms", caption: "Junior Suite, Standard Room and Master Room.", image: media.tishaMasterRoom },
-  { button: "2", name: "Comfort", caption: "Free WiFi, DStv and a well-stocked minibar.", image: media.tishaStandardRoom },
-  { button: "3", name: "Care", caption: "Someone at the front desk, day and night.", image: media.tishaReception },
-  { button: "4", name: "Security", caption: "24-hour security, CCTV and power that stays on.", image: media.tishaNight },
+  { name: "Tisha Hotel", caption: "A comfortable hotel in Asuaba, next to Adeiso.", image: media.liftLobby },
+  { name: "Rooms", caption: "Junior Suite, Standard Room and Master Room.", image: media.tishaMasterRoom },
+  { name: "Comfort", caption: "Free WiFi, DStv and a well-stocked minibar.", image: media.tishaStandardRoom },
+  { name: "Care", caption: "Someone at the front desk, day and night.", image: media.tishaReception },
+  { name: "Security", caption: "24-hour security, CCTV and power that stays on.", image: media.tishaNight },
 ];
 
 export const postcards = [media.tishaJuniorRoom, media.tishaMasterRoom, media.tishaChandelier, media.tishaReception, media.tishaNight, media.liftLobby];

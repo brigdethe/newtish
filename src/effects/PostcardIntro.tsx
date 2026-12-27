@@ -82,7 +82,7 @@ export function PostcardIntro({ images, brand }: { images: string[]; brand: stri
 
   const { w, h } = viewport;
   const compact = w < 700;
-  const cardWidth = Math.min(compact ? w * 0.52 : w * 0.2, 320);
+  const cardWidth = Math.min(compact ? w * 0.42 : w * 0.16, 256);
   const cardHeight = cardWidth * 1.25;
   const pileCentre = h * (compact ? 0.44 : 0.42);
   const dealt = phase !== "waiting";

@@ -162,17 +162,23 @@ function startLift(canvas: HTMLCanvasElement, options: EngineOptions): LiftEngin
   };
 }
 
-/** Shrinks the name until it fits on one line. */
-function useFittedScale(clip: RefObject<HTMLElement | null>, text: RefObject<HTMLElement | null>, deps: readonly unknown[]) {
+/** Shrinks the name until its widest line fits. */
+function useFittedScale(clip: RefObject<HTMLElement | null>, text: RefObject<HTMLElement | null>, size: number, deps: readonly unknown[]) {
   const [scale, setScale] = useState(1);
   useLayoutEffect(() => {
-    if (!clip.current || !text.current) return;
-    const fullWidth = text.current.scrollWidth / scale;
-    const available = clip.current.clientWidth;
-    const next = fullWidth > available ? Math.max(0.3, available / fullWidth) : 1;
-    if (Math.abs(next - scale) > 0.01) setScale(next);
+    const fit = () => {
+      if (!clip.current || !text.current) return;
+      // The name is as wide as its own text, so its width per pixel of font size holds at any scale.
+      const widthPerPixel = text.current.offsetWidth / parseFloat(getComputedStyle(text.current).fontSize);
+      setScale(Math.min(1, Math.max(0.3, clip.current.clientWidth / (widthPerPixel * size))));
+    };
+    fit();
+    // Measure again once the web font has replaced the fallback.
+    let current = true;
+    document.fonts.ready.then(() => { if (current) fit(); });
+    return () => { current = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- refit only when the text or its room changes
-  }, deps);
+  }, [size, ...deps]);
   return scale;
 }
 
@@ -189,11 +195,12 @@ export function Lift({ floors, introDelay = 0 }: { floors: Floor[]; introDelay?:
   const [shownFloor, setShownFloor] = useState(0);
   const [hasRidden, setHasRidden] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
-  const { w } = useElementSize(rootRef);
+  const { w, h } = useElementSize(rootRef);
 
   const compact = w < 760;
-  const nameSize = compact ? Math.max(64, NAME_SIZE * 0.42) : Math.min(NAME_SIZE, w * 0.16);
-  const nameScale = useFittedScale(clipRef, nameRef, [shownFloor, w, nameSize]);
+  // On phones each word gets its own line, so the name can be big. Short screens keep it clear of the floor dots.
+  const nameSize = compact ? Math.max(52, Math.min(w * 0.2, h * 0.11)) : Math.min(NAME_SIZE, w * 0.16);
+  const nameScale = useFittedScale(clipRef, nameRef, nameSize, [shownFloor, w]);
 
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -266,8 +273,10 @@ export function Lift({ floors, introDelay = 0 }: { floors: Floor[]; introDelay?:
       <div className="lift-text">
         <div className="lift-name-clip" ref={clipRef} style={{ paddingBottom: nameSize * 0.08 }}>
           <h1 className="lift-name" ref={nameRef} key={shownFloor} aria-label={shown.name} style={{ fontSize: nameSize * nameScale }}>
-            {Array.from(shown.name).map((letter, index) => (
-              <span className="lift-letter" aria-hidden="true" key={index}>{letter === " " ? "\u00a0" : letter}</span>
+            {shown.name.split(" ").map((word, wordIndex) => (
+              <span className="lift-word" aria-hidden="true" key={wordIndex}>
+                {Array.from(word).map((letter, index) => <span className="lift-letter" key={index}>{letter}</span>)}
+              </span>
             ))}
           </h1>
         </div>
@@ -279,10 +288,8 @@ export function Lift({ floors, introDelay = 0 }: { floors: Floor[]; introDelay?:
         {floors.map((floor, index) => {
           const lit = index === litFloor;
           return (
-            <button type="button" className={`lift-button${lit ? " is-current" : ""}`} key={floor.name} aria-label={`Go to ${floor.name}`}
-              onClick={() => engineRef.current?.goTo(index)} onMouseDown={press(0.92)} onMouseUp={press(1)} onMouseLeave={press(1)}>
-              {floor.button}
-            </button>
+            <button type="button" className={`lift-button${lit ? " is-current" : ""}`} key={floor.name} aria-label={`Go to ${floor.name}`} aria-current={lit}
+              onClick={() => engineRef.current?.goTo(index)} onMouseDown={press(0.92)} onMouseUp={press(1)} onMouseLeave={press(1)} />
           );
         }).reverse()}
       </div>

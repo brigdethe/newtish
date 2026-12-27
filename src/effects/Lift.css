@@ -5,16 +5,22 @@
 /* Name and caption. Font size is fitted in the component. */
 .lift-text { position: absolute; left: 48px; right: 200px; bottom: 44px; pointer-events: none; }
 .lift-name-clip { overflow: hidden; }
-.lift-name { font-weight: 500; line-height: .9; letter-spacing: -.045em; white-space: nowrap; }
+.lift-name { width: max-content; font-weight: 500; line-height: .9; letter-spacing: -.045em; white-space: nowrap; }
+.lift-word { display: inline-block; }
+.lift-word + .lift-word { margin-left: .22em; }
 .lift-letter { display: inline-block; transform-origin: 50% 100%; }
 .lift-caption-clip { overflow: hidden; margin-top: 14px; }
 .lift-caption { max-width: 420px; font-size: 18px; font-weight: 400; line-height: 1.4; opacity: .92; }
 .lift.is-static .lift-name, .lift.is-static .lift-caption { animation: none; }
 
-/* Floor buttons */
-.lift-panel { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; padding: 16px 12px; border-radius: 999px; background: rgba(18, 20, 24, .24); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
-.lift-button { position: relative; width: 46px; height: 46px; padding: 0; border: none; border-radius: 46px; background: rgba(255, 255, 255, .14); color: var(--white); font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: normal; cursor: pointer; transition: background .5s, color .5s, transform .25s; }
-.lift-button.is-current { background: var(--tisha-green); color: #1b1b1f; }
+/* Floor dots. Each button is larger than the dot it shows, so it stays easy to tap. */
+.lift-panel { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; padding: 6px 0; border-radius: 999px; background: rgba(18, 20, 24, .24); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+.lift-button { position: relative; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: none; border-radius: 28px; background: none; cursor: pointer; transition: transform .25s; }
+.lift-button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .6); transition: background .5s, transform .5s; }
+.lift-button::after { content: ""; position: absolute; inset: 0 -8px; }
+.lift-button.is-current::before { background: var(--tisha-green); transform: scale(1.5); }
+.lift-button:focus-visible { outline: 2px solid var(--white); outline-offset: -3px; }
+@media (hover: hover) { .lift-button:not(.is-current):hover::before { background: var(--white); } }
 
 /* Still version, when WebGL is unavailable */
 .lift-still { position: absolute; inset: 0; }
@@ -24,8 +30,8 @@
 .lift-still-door:last-of-type { right: 0; }
 
 /* Below 760px of its own width */
-.lift.is-compact .lift-text { left: 20px; right: 84px; bottom: 28px; }
-.lift.is-compact .lift-caption-clip { margin-top: 8px; }
-.lift.is-compact .lift-caption { font-size: 15px; }
-.lift.is-compact .lift-panel { right: 16px; gap: 8px; padding: 10px 8px; }
-.lift.is-compact .lift-button { width: 36px; height: 36px; border-radius: 36px; font-size: 13px; }
+.lift.is-compact .lift-text { left: 20px; right: 20px; bottom: 28px; }
+.lift.is-compact .lift-word { display: block; margin-left: 0; }
+.lift.is-compact .lift-caption-clip { margin-top: 10px; }
+.lift.is-compact .lift-caption { font-size: 17px; line-height: 1.35; }
+.lift.is-compact .lift-panel { right: 14px; }
