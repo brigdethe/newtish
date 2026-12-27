@@ -1,0 +1,33 @@
+.footer { position: sticky; bottom: 0; z-index: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; width: 100%; height: 100vh; min-height: 680px; padding: 120px 64px 40px; overflow: clip; background: var(--pool); }
+.footer-pool, .footer-shade { position: absolute; inset: 0; }
+.footer-photo { width: 100%; height: 100%; object-fit: cover; }
+.footer-shade { background: linear-gradient(180deg, rgba(8, 20, 15, 0.66) 0%, rgba(8, 20, 15, 0.48) 40%, rgba(8, 20, 15, 0.8) 100%); pointer-events: none; }
+
+/* Keep only the newsletter form interactive inside the invitation. */
+.footer-invitation { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 28px; width: 100%; max-width: 900px; text-align: center; pointer-events: none; }
+.footer-invitation > h1, .footer-invitation > p { width: 100%; white-space: pre-wrap; word-break: break-word; }
+.footer-invitation > h1 { color: var(--white); }
+.footer-invitation > p { color: var(--white-soft); }
+
+.footer-newsletter { position: relative; display: flex; align-items: center; gap: 8px; width: 460px; padding: 6px; border-radius: 999px; background: var(--white-glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); pointer-events: auto; }
+.footer-field { position: relative; display: flex; align-items: center; flex: 1 0 0; width: 1px; height: 48px; padding: 0 18px; border-radius: 10px; overflow: hidden; }
+.footer-field::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(136, 136, 136, 0.1); border-radius: 10px; pointer-events: none; }
+.footer-field:focus-within::after { border-color: #09f; }
+.footer-field input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--white); font: 400 16px/1.2em var(--sans); letter-spacing: 0; text-overflow: ellipsis; }
+.footer-field input::placeholder { color: rgba(255, 255, 255, 0.75); }
+.footer-field input:focus-visible { outline: none; }
+
+.footer-details { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; width: 100%; max-width: 1320px; color: var(--white-soft); }
+.footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: min-content; white-space: pre; }
+.footer-label { color: var(--white); }
+
+@media (max-width: 1199.98px) {
+  .footer { padding: 110px 40px 40px; }
+  .footer-details { flex-wrap: wrap; }
+}
+@media (max-width: 809.98px) {
+  .footer { min-height: 760px; padding: 100px 24px 32px; }
+  .footer-newsletter { width: 100%; }
+  .footer-details { display: grid; grid-template-columns: repeat(2, minmax(50px, 1fr)); justify-content: center; gap: 28px 20px; }
+  .footer-column { place-self: start; }
+}

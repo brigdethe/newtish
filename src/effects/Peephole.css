@@ -1,0 +1,13 @@
+.peephole { position: relative; width: 100%; height: 100%; font-feature-settings: normal; }
+.peephole-stage { position: sticky; top: 0; height: 100vh; max-height: 100%; overflow: hidden; background: #1d4a52; color: var(--white); text-align: center; }
+.peephole-canvas, .peephole-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.peephole-still { object-fit: cover; }
+.peephole-caption { position: absolute; top: calc(38% + 62px); left: 0; right: 0; padding: 0 24px; font-size: 18px; letter-spacing: -.01em; pointer-events: none; }
+.peephole-copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 24px 9vh; pointer-events: none; }
+.peephole-headline-mask { overflow: hidden; }
+.peephole-headline { max-width: 1300px; font-size: clamp(44px, 8.4vw, 150px); font-weight: 500; line-height: .92; letter-spacing: -.05em; }
+.peephole-subline { max-width: 520px; margin-top: 22px; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.45; }
+
+@media (max-width: 699.98px) {
+  .peephole-caption { top: calc(40% + 54px); font-size: 16px; }
+}

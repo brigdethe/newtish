@@ -1,0 +1,11 @@
+.page-intro { position: relative; z-index: 1; width: 100%; padding: 180px 64px 80px; background: var(--white); }
+.page-intro-content { display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 1000px; margin: 0 auto; text-align: center; overflow-wrap: anywhere; }
+.page-intro-title { width: 100%; }
+.page-intro-text { width: 100%; max-width: 520px; color: var(--ink-muted); }
+
+@media (max-width: 1199.98px) {
+  .page-intro { padding: 160px 40px 64px; }
+}
+@media (max-width: 809.98px) {
+  .page-intro { padding: 130px 24px 48px; }
+}

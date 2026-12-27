@@ -1,0 +1,39 @@
+.button {
+  /* A spring with bounce 0.2, sampled every 10ms: it runs 1.5% past the target colour, then settles. */
+  --button-spring: linear(0, 0.0235, 0.083, 0.1647, 0.2582, 0.3557, 0.4517, 0.5423, 0.6252, 0.6991, 0.7636, 0.8186, 0.8647, 0.9025, 0.933, 0.9571, 0.9756, 0.9895, 0.9996, 1.0065, 1.0111, 1.0137, 1.0149, 1.0151, 1.0146, 1.0136, 1.0123, 1.0108, 1.0093, 1.0079, 1.0066, 1.0053, 1.0043, 1.0033, 1.0025, 1.0019, 1.0013, 1.0009, 1.0006, 1);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min-content;
+  height: 56px;
+  margin: 0;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 999px;
+  white-space: pre;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-animated { transition: background-color 400ms var(--button-spring), color 400ms var(--button-spring); }
+
+.button-primary { background-color: var(--ink); color: var(--white); }
+.button-secondary { background-color: var(--white); color: var(--ink); }
+.button-light { background-color: var(--white); color: var(--ink); }
+
+@media (hover: hover) {
+  .button-primary:hover { background-color: var(--tisha-green); color: var(--tisha-deep); }
+  .button-secondary:hover { background-color: var(--ink); color: var(--white); }
+  .button-light:hover { background-color: var(--tisha-green); }
+}
+
+/* Drawn over the fill, so the outline does not change the button's size. */
+.button-secondary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--ink);
+  border-radius: inherit;
+  pointer-events: none;
+}

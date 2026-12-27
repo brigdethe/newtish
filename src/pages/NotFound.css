@@ -1,0 +1,15 @@
+.notfound {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  height: 100vh;
+  padding: 120px 32px 80px;
+  background: var(--tisha-green);
+}
+.notfound-title { white-space: pre; }
+.notfound-text { width: 100%; max-width: 460px; text-align: center; }

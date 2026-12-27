@@ -1,0 +1,51 @@
+.stay-picker { width: 100%; min-width: 0; padding: 20px 24px 24px; color: var(--white); white-space: normal; }
+.stay-picker button, .stay-picker a { -webkit-tap-highlight-color: transparent; }
+.stay-picker button { color: inherit; font: inherit; cursor: pointer; }
+.stay-picker button:disabled { opacity: .3; cursor: default; }
+.stay-picker button:focus-visible, .stay-picker a:focus-visible { outline: 2px solid var(--tisha-green); outline-offset: 3px; }
+.stay-picker-heading { margin-bottom: 20px; }
+.stay-picker-heading h2 { margin: 0 0 6px; font-size: 24px; font-weight: 500; line-height: 1.15; letter-spacing: -.04em; }
+.stay-picker-heading p { margin: 0; color: rgba(255, 255, 255, .78); font-size: 14px; line-height: 1.4; }
+.stay-picker-guests { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 16px 0; padding: 0 4px; }
+.stay-picker-guests > div:first-child { display: flex; flex-direction: column; gap: 3px; font-size: 15px; }
+.stay-picker-guests small { color: rgba(255, 255, 255, .65); font-size: 12px; }
+.stay-picker-stepper { display: flex; flex: none; align-items: center; gap: 12px; }
+.stay-picker-stepper button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: transparent; font-size: 21px; line-height: 1; }
+.stay-picker-stepper output { min-width: 20px; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
+.stay-picker-calendar { padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .15); }
+.stay-picker-month { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.stay-picker-month h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -.02em; }
+.stay-picker-month-button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .07); }
+.stay-picker-calendar-hint { margin: 6px 0 12px; color: rgba(255, 255, 255, .7); font-size: 12px; text-align: center; }
+.stay-picker-weekdays, .stay-picker-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.stay-picker-weekdays { margin-bottom: 6px; color: rgba(255, 255, 255, .6); font-size: 11px; text-align: center; }
+.stay-picker-weekdays span { padding: 4px 0; }
+.stay-picker-day { position: relative; display: grid; place-items: center; min-height: 40px; padding: 6px 0; border: 1px solid transparent; border-radius: 10px; background: transparent; font-size: 14px; font-variant-numeric: tabular-nums; transition: background-color .15s ease; }
+.stay-picker-day[aria-current="date"]::after { position: absolute; bottom: 3px; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: currentColor; content: ""; }
+.stay-picker-day.is-in-range { background: rgba(194, 234, 207, .16); }
+.stay-picker-day.is-selected { border-color: var(--tisha-green); background: var(--tisha-green); color: var(--ink); font-weight: 600; }
+.stay-picker-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; color: rgba(255, 255, 255, .75); font-size: 12px; }
+.stay-picker-clear { min-height: 36px; padding: 4px; border: 0; background: transparent; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.stay-picker-check { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--tisha-green); color: var(--ink) !important; font-size: 15px; font-weight: 500; }
+.stay-picker-check:disabled { opacity: .45; }
+.stay-picker-result { margin-top: 16px; padding: 14px 16px; border: 1px solid rgba(194, 234, 207, .35); border-radius: 16px; background: rgba(194, 234, 207, .07); }
+.stay-picker-result p { margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
+.stay-picker-result-links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.stay-picker-result a { color: var(--tisha-green); font-size: 13px; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) {
+  .stay-picker-day:not(:disabled):not(.is-selected):hover, .stay-picker-month-button:not(:disabled):hover, .stay-picker-stepper button:not(:disabled):hover { background: rgba(255, 255, 255, .14); }
+  .stay-picker-check:not(:disabled):hover { filter: brightness(1.06); }
+}
+@media (max-width: 479.98px) {
+  .stay-picker { padding: 16px 16px 20px; }
+  .stay-picker-heading { margin-bottom: 16px; }
+  .stay-picker-heading h2 { font-size: 21px; }
+  .stay-picker-days, .stay-picker-weekdays { gap: 2px; }
+  .stay-picker-day { min-height: 36px; }
+  .stay-picker-guests { margin: 12px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stay-picker button { transition: none; }
+}
+
+

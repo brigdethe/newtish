@@ -1,0 +1,40 @@
+/* Text styles, measured from the original at each screen size. */
+.t-mega, .t-h1, .t-h2, .t-h2s, .t-h3, .t-h4, .t-title, .t-body, .t-button, .t-nav, .t-small { font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1; }
+.t-mega { font-size: 220px; font-weight: 500; letter-spacing: -.06em; line-height: 88%; }
+.t-h1 { font-size: 120px; font-weight: 500; letter-spacing: -.05em; line-height: 92%; }
+.t-h2 { font-size: 72px; font-weight: 500; letter-spacing: -.045em; line-height: 96%; }
+.t-h2s { font-size: 44px; font-weight: 500; letter-spacing: -.04em; line-height: 102%; }
+.t-h3 { font-size: 40px; font-weight: 500; letter-spacing: -.03em; line-height: 110%; }
+.t-h4 { font-size: 28px; font-weight: 500; letter-spacing: -.03em; line-height: 110%; }
+.t-title { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 120%; }
+.t-body { font-size: 18px; font-weight: 400; letter-spacing: -.01em; line-height: 150%; }
+.t-button { font-size: 16px; font-weight: 500; letter-spacing: -.01em; line-height: 120%; }
+.t-nav { font-size: 15px; font-weight: 400; letter-spacing: -.01em; line-height: 130%; }
+.t-small { font-size: 15px; font-weight: 400; letter-spacing: -.005em; line-height: 140%; color: var(--ink-muted); }
+@media (max-width: 1199.98px) {
+  .t-mega { font-size: 160px; }
+  .t-h1 { font-size: 88px; }
+  .t-h2 { font-size: 56px; }
+  .t-h2s { font-size: 36px; }
+  .t-h3 { font-size: 36px; }
+  .t-h4 { font-size: 24px; }
+  .t-body { font-size: 17px; }
+}
+@media (max-width: 809.98px) {
+  .t-mega { font-size: 124px; }
+  .t-h1 { font-size: 56px; }
+  .t-h2 { font-size: 40px; }
+  .t-h2s { font-size: 30px; }
+  .t-h3 { font-size: 34px; }
+  .t-h4 { font-size: 22px; }
+  .t-body { font-size: 16px; }
+}
+@media (max-width: 639.98px) {
+  .t-mega { font-size: 104px; }
+  .t-h3 { font-size: 32px; }
+  .t-title { font-size: 19px; }
+}
+@media (max-width: 539.98px) {
+  .t-mega { font-size: 80px; }
+  .t-h3 { font-size: 30px; }
+}

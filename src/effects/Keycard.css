@@ -1,0 +1,20 @@
+/* Everything on the card scales with --keycard-width, set by the component. */
+.keycard { position: relative; width: 100%; height: 100%; perspective: 1300px; display: grid; place-items: center; cursor: pointer; font-feature-settings: normal; }
+.keycard-card { --keycard-height: calc(var(--keycard-width) * 0.63); position: relative; width: var(--keycard-width); height: var(--keycard-height); transform-style: preserve-3d; transform: rotateZ(-8deg); }
+
+.keycard-face { position: absolute; inset: 0; border-radius: calc(var(--keycard-width) * 0.055); overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+
+.keycard-front { background: #2b6f86; color: var(--white); }
+.keycard-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.keycard-shade { position: absolute; inset: 0; background: linear-gradient(200deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.38)); }
+.keycard-brand { position: absolute; left: calc(var(--keycard-width) * 0.065); top: calc(var(--keycard-width) * 0.055); font-size: calc(var(--keycard-width) * 0.085); font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
+.keycard-room { position: absolute; right: calc(var(--keycard-width) * 0.06); bottom: calc(var(--keycard-width) * 0.04); font-size: calc(var(--keycard-width) * 0.2); font-weight: 500; letter-spacing: -0.06em; line-height: 0.9; }
+.keycard-sheen { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 236, 224, 0.42) 45%, rgba(190, 230, 255, 0.28) 52%, rgba(255, 255, 255, 0) 66%); background-size: 260% 260%; mix-blend-mode: screen; pointer-events: none; }
+
+.keycard-back { background: var(--tisha-pale); color: var(--tisha-deep); transform: rotateY(180deg); }
+.keycard-stripe { position: absolute; left: 0; right: 0; top: calc(var(--keycard-height) * 0.16); height: calc(var(--keycard-height) * 0.18); background: var(--tisha-deep); }
+.keycard-details { position: absolute; left: calc(var(--keycard-width) * 0.065); bottom: calc(var(--keycard-width) * 0.06); }
+.keycard-label { font-size: calc(var(--keycard-width) * 0.036); opacity: 0.7; }
+.keycard-guest { margin-top: 2px; font-size: calc(var(--keycard-width) * 0.07); font-weight: 500; letter-spacing: -0.03em; }
+.keycard-stay { margin-top: calc(var(--keycard-width) * 0.02); font-size: calc(var(--keycard-width) * 0.04); }
+.keycard-back-brand { position: absolute; right: calc(var(--keycard-width) * 0.06); bottom: calc(var(--keycard-width) * 0.055); font-size: calc(var(--keycard-width) * 0.085); font-weight: 500; letter-spacing: -0.05em; }

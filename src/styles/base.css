@@ -1,0 +1,36 @@
+@font-face { font-family: "Host Grotesk"; src: url("/fonts/host-grotesk-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Host Grotesk"; src: url("/fonts/host-grotesk-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Host Grotesk"; src: url("/fonts/host-grotesk-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+/* The ₵ sign, from the same Host Grotesk family. One rule per weight: a weight range here would replace the main font. */
+@font-face { font-family: "Host Grotesk"; src: url("/fonts/host-grotesk-currency.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+20B5; }
+@font-face { font-family: "Host Grotesk"; src: url("/fonts/host-grotesk-currency.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+20B5; }
+@font-face { font-family: "Host Grotesk"; src: url("/fonts/host-grotesk-currency.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+20B5; }
+@font-face { font-family: "Mrs Saint Delafield"; src: url("/fonts/mrs-saint-delafield.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  /* Tisha green, mixed for this site from the deep green in the hotel's logo.
+     To change the theme, edit --tisha-green (and the same value in index.html). */
+  --tisha-green: #c2eacf;
+  --tisha-pale: #ebf7ef;
+  --tisha-mid: #6dbb8a;
+  --tisha-deep: #005826;
+  --white: #fff;
+  --white-soft: rgba(255, 255, 255, 0.86);
+  --white-glass: rgba(255, 255, 255, 0.22);
+  --ink: #15171b;
+  --ink-muted: rgba(21, 23, 27, 0.58);
+  --sand: #f5f2ee;
+  --brass: #c9a15b;
+  --pool: #2a8fa6;
+  --signature: #1f3b8a;
+  --sans: "Host Grotesk", sans-serif;
+  --script: "Mrs Saint Delafield", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+button, input, select, textarea { font: inherit; }

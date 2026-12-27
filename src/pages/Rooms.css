@@ -1,0 +1,19 @@
+.rooms { position: relative; z-index: 1; width: 100%; padding: 0 64px 160px; background: var(--white); }
+.rooms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px 40px; align-items: start; max-width: 1320px; margin: 0 auto; }
+.rooms-card { display: flex; flex-direction: column; gap: 18px; width: 100%; }
+.rooms-card-frame { position: relative; height: 640px; overflow: clip; }
+.rooms-card-photo { position: absolute; inset: 0; will-change: transform; }
+.rooms-card-photo img { width: 100%; height: 100%; object-fit: cover; }
+.rooms-card-row { display: flex; justify-content: space-between; align-items: flex-end; white-space: pre; }
+.rooms-card-price { color: var(--ink-muted); }
+
+@media (max-width: 1199.98px) {
+  .rooms { padding: 0 40px 120px; }
+  .rooms-grid { gap: 56px 24px; }
+  .rooms-card-frame { height: 460px; }
+}
+@media (max-width: 809.98px) {
+  .rooms { padding: 0 24px 96px; }
+  .rooms-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .rooms-card-frame { height: 440px; }
+}

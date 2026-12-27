@@ -1,0 +1,44 @@
+.weddings-moments,
+.weddings-weekend,
+.weddings-cta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  overflow: clip;
+}
+.weddings-moments { padding: 40px 64px 120px; background: var(--white); }
+.weddings-weekend { padding: 120px 64px; background: var(--tisha-pale); }
+.weddings-cta { gap: 28px; padding: 120px 64px 160px; background: var(--white); }
+
+.weddings-content { display: flex; flex-direction: column; gap: 56px; width: 100%; max-width: 1200px; }
+.weddings-heading { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.weddings-heading-text { max-width: 560px; color: var(--ink-muted); }
+
+.weddings-cards { display: grid; grid-template-columns: repeat(3, minmax(240px, 1fr)); gap: 40px 24px; width: 100%; }
+.weddings-card-slot { align-self: start; width: 100%; }
+.weddings-card { display: flex; flex-direction: column; gap: 14px; width: 100%; cursor: pointer; }
+.weddings-card-frame { position: relative; width: 100%; height: 460px; overflow: clip; }
+.weddings-card-photo { position: absolute; inset: 0; will-change: transform; }
+.weddings-card-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.weddings-long-table { position: relative; z-index: 1; width: 100%; height: 100vh; }
+
+.weddings-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px; width: 100%; }
+
+.weddings-cta-title { width: 100%; max-width: 900px; text-align: center; }
+
+@media (max-width: 1199.98px) {
+  .weddings-moments { padding: 32px 40px 100px; }
+  .weddings-weekend, .weddings-cta { padding: 100px 40px; }
+  .weddings-cards { grid-template-columns: repeat(2, minmax(240px, 1fr)); }
+}
+
+@media (max-width: 809.98px) {
+  .weddings-moments { padding: 24px 20px 72px; }
+  .weddings-weekend, .weddings-cta { padding: 72px 20px; }
+  .weddings-cards { display: flex; flex-direction: column; gap: 40px; }
+  .weddings-facts { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}

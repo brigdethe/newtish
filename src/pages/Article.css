@@ -1,0 +1,19 @@
+.article-header { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 180px 64px 60px; background: var(--white); text-align: center; }
+.article-title { width: 100%; max-width: 1000px; overflow-wrap: break-word; }
+.article-cover { position: relative; z-index: 1; display: flex; justify-content: center; padding: 0 64px; background: var(--white); }
+.article-photo { width: 100%; max-width: 1320px; height: 72vh; object-fit: cover; }
+.article-body { position: relative; z-index: 1; display: flex; justify-content: center; padding: 90px 64px 160px; background: var(--white); }
+.article-rich { width: 100%; max-width: 680px; }
+/* Every block keeps its top gap, the first one too, as in the original. */
+.article-rich > * { margin-top: 20px; }
+
+@media (max-width: 1199.98px) {
+  .article-header { padding: 160px 40px 64px; }
+  .article-cover { padding: 0 40px; }
+  .article-body { padding: 70px 40px 120px; }
+}
+@media (max-width: 809.98px) {
+  .article-header { padding: 130px 24px 48px; }
+  .article-cover { padding: 0 24px; }
+  .article-body { padding: 56px 24px 96px; }
+}

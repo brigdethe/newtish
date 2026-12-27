@@ -1,0 +1,91 @@
+/* Page sections, in order. All sit at z-index 1, below the nav and the postcard intro. */
+.home-lift,
+.home-peephole,
+.home-rooms,
+.home-experiences,
+.home-dining,
+.home-guestbook {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.home-lift { height: 100vh; }
+.home-peephole { height: 260vh; }
+
+/* Rooms */
+.home-rooms {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 140px 0 120px;
+  overflow: clip;
+  background: var(--white);
+}
+
+.home-rooms-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1320px;
+  padding: 0 64px;
+}
+
+.home-rooms-title { flex: none; width: 640px; }
+.home-rooms-note { flex: none; width: 300px; }
+.home-linen { position: relative; flex: none; width: 100%; height: 760px; }
+
+/* Experiences */
+.home-experiences { overflow: clip; background: var(--tisha-green); }
+
+.home-experiences-heading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 140px 32px 20px;
+  background: var(--white);
+  text-align: center;
+  white-space: pre;
+}
+
+.home-experiences-heading .t-body { color: var(--ink-muted); }
+.home-experiences-spacer { width: 100%; height: 60px; }
+
+/* Dining: each panel sticks to the top while the next one slides over it. */
+.home-dining { background: var(--ink); }
+.home-dining-panel { position: sticky; top: 0; width: 100%; height: 100vh; }
+
+/* Guestbook */
+.home-guestbook {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160px 32px;
+  background: var(--tisha-pale);
+}
+
+.home-guestbook > div { position: relative; width: 100%; max-width: 1100px; }
+
+@media (max-width: 1199.98px) {
+  .home-rooms { padding: 110px 0 90px; }
+  .home-rooms-heading { padding: 0 40px; }
+  .home-rooms-title { width: 480px; }
+  .home-linen { height: 700px; }
+  .home-experiences-heading { padding: 110px 32px 20px; }
+  .home-guestbook { padding: 120px 32px; }
+}
+
+@media (max-width: 809.98px) {
+  .home-rooms { gap: 28px; padding: 96px 0 60px; }
+  .home-rooms-heading { flex-direction: column; align-items: flex-start; padding: 0 24px; }
+  .home-rooms-title,
+  .home-rooms-note { width: 100%; }
+  .home-linen { height: 540px; }
+  .home-experiences-heading { padding: 96px 24px 0; }
+  .home-guestbook { padding: 96px 24px; }
+}

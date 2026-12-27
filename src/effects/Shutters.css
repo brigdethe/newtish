@@ -1,0 +1,56 @@
+.shutters {
+  --shutters-stone: rgb(243, 238, 230);
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  background: var(--tisha-green);
+}
+/* Fine plaster shading without a stock texture image. */
+.shutters::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(255, 255, 255, .13), transparent 62%),
+    radial-gradient(ellipse at 80% 70%, rgba(30, 66, 44, .1), transparent 58%),
+    repeating-linear-gradient(92deg, transparent 0 3px, rgba(255, 255, 255, .025) 3px 4px);
+}
+.shutters-grid { display: grid; justify-content: center; grid-auto-flow: row dense; }
+.shutters-window { position: relative; display: block; color: var(--tisha-deep); cursor: pointer; outline: none; }
+.shutters-opening { position: relative; perspective: 1100px; perspective-origin: 50% 40%; }
+
+/* The window behind the shutters */
+.shutters-stone { position: absolute; inset: 0; background: var(--shutters-stone); }
+.shutters-view { position: absolute; inset: var(--shutters-frame); overflow: hidden; background: #1c1e22; }
+.shutters-photo { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; transform: scale(1.16); will-change: transform; }
+.shutters-dark { position: absolute; inset: 0; background: #141210; opacity: .62; }
+.shutters-shadow-top { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--shutters-frame) * 2.4); background: linear-gradient(180deg, rgba(30, 20, 14, .34), rgba(30, 20, 14, 0)); }
+.shutters-shadow-side { position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--shutters-frame) * 1.6); background: linear-gradient(90deg, rgba(30, 20, 14, .22), rgba(30, 20, 14, 0)); }
+.shutters-sill { position: absolute; left: -10px; right: -10px; bottom: calc(var(--shutters-frame) * -.9); height: calc(var(--shutters-frame) * 1.5); background: linear-gradient(180deg, var(--shutters-stone) 0%, var(--shutters-stone) 62%, rgba(120, 96, 80, .45) 100%); }
+
+/* Shutters */
+.shutters-shutter { position: absolute; top: var(--shutters-frame); bottom: var(--shutters-frame); width: var(--shutters-leaf); transform-style: preserve-3d; pointer-events: none; }
+.shutters-shutter-left { left: var(--shutters-frame); }
+.shutters-shutter-right { right: var(--shutters-frame); }
+.shutters-outer, .shutters-inner { position: absolute; transform-style: preserve-3d; will-change: transform; }
+.shutters-outer { inset: 0; }
+.shutters-inner { top: 0; bottom: 0; width: var(--shutters-leaf); transform: translateZ(.6px); }
+.shutters-shutter-left :is(.shutters-outer, .shutters-inner) { transform-origin: 0% 50%; }
+.shutters-shutter-right :is(.shutters-outer, .shutters-inner) { transform-origin: 100% 50%; }
+.shutters-shutter-left .shutters-inner { left: var(--shutters-leaf); }
+.shutters-shutter-right .shutters-inner { right: var(--shutters-leaf); }
+
+.shutters-face { position: absolute; inset: 0; display: flex; flex-direction: column; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.shutters-face-front { transform: translateZ(.5px); }
+.shutters-face-back { transform: rotateY(180deg); }
+.shutters-slats { position: absolute; inset: 0; border: 6px solid #31573f; border-top-width: 15px; border-bottom-width: 15px; background: repeating-linear-gradient(180deg, #416c4e 0 2px, #355e44 2px 9px, #244630 9px 12px, #193b28 12px 14px); box-shadow: inset 2px 0 3px rgba(14, 38, 23, .45), inset -2px 0 2px rgba(255, 255, 255, .1), 1px 0 2px rgba(13, 32, 20, .35); }
+.shutters-slats::after { content: ""; position: absolute; left: -6px; right: -6px; top: calc(50% - 6px); height: 12px; background: linear-gradient(180deg, #496f53, #31573f 40%, #274b35); box-shadow: 0 2px 3px rgba(12, 30, 19, .25); }
+.shutters-face-back .shutters-slats { filter: brightness(.94); }
+.shutters-shade { position: absolute; inset: 0; background: #0d1a12; opacity: 0; }
+.shutters-face-back .shutters-shade { opacity: .35; }
+.shutters-edge { position: absolute; top: 0; bottom: 0; width: 7px; background: linear-gradient(90deg, #1f3b2a, #2c4f38 50%, #1f3b2a); transform: rotateY(90deg); }
+.shutters-shutter-left .shutters-edge { right: -3.5px; }
+.shutters-shutter-right .shutters-edge { left: -3.5px; }
+
+.shutters-caption { margin-top: var(--shutters-caption-margin); font-size: var(--shutters-caption-size); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; opacity: 0; }

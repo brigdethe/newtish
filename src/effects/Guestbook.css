@@ -1,0 +1,30 @@
+.guestbook { --guestbook-muted: rgba(20, 23, 28, 0.55); position: relative; width: 100%; max-width: 100%; color: rgb(20, 23, 28); text-align: center; font-feature-settings: normal; }
+
+.guestbook-quote { max-width: 980px; margin: 0 auto; font-size: 44px; font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; }
+.guestbook-mark { color: var(--tisha-mid); }
+.guestbook-word { display: inline-block; white-space: pre; }
+
+.guestbook-signoff { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 34px; }
+.guestbook-signature-line { position: relative; height: 70px; }
+.guestbook-signature { font-family: var(--script); font-size: 56px; font-weight: 400; line-height: 1.2; color: var(--signature); white-space: nowrap; }
+.guestbook-stay { font-size: 16px; color: var(--guestbook-muted); }
+
+.guestbook-dots { display: flex; justify-content: center; gap: 10px; margin-top: 36px; }
+.guestbook-dot { width: 10px; height: 10px; padding: 0; border: none; border-radius: 10px; background: var(--guestbook-muted); opacity: 0.35; cursor: pointer; transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s, opacity 0.4s; }
+.guestbook-dot-active { width: 34px; background: var(--tisha-mid); opacity: 1; }
+
+.guestbook-waiting .guestbook-word { opacity: 0; }
+.guestbook-waiting .guestbook-signature { clip-path: inset(0 100% 0 0); }
+.guestbook-playing .guestbook-word { animation: guestbook-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.guestbook-playing .guestbook-signature { animation: guestbook-sign 2.2s cubic-bezier(0.45, 0.05, 0.3, 1) both; }
+
+/* Set from the component's own width (below 700px), as in a container query. */
+.guestbook-compact .guestbook-quote { font-size: 26.4px; }
+.guestbook-compact .guestbook-signoff { margin-top: 22px; }
+.guestbook-compact .guestbook-signature-line { height: 52px; }
+.guestbook-compact .guestbook-signature { font-size: 40px; }
+.guestbook-compact .guestbook-stay { font-size: 14px; }
+.guestbook-compact .guestbook-dots { margin-top: 24px; }
+
+@keyframes guestbook-word { from { opacity: 0; transform: translateY(0.4em); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes guestbook-sign { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }

@@ -1,0 +1,13 @@
+.linen-root { position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: pan-y; }
+.linen-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+
+.linen-caption { position: absolute; left: 0; top: 0; color: var(--ink); text-decoration: none; will-change: transform; }
+.linen-title { font-size: 28px; font-weight: 500; letter-spacing: -.035em; line-height: 1.05; }
+.linen-detail { margin-top: 6px; font-size: 16px; font-weight: 400; color: rgba(21, 23, 27, .55); }
+.linen-small .linen-title { font-size: 22px; }
+.linen-small .linen-detail { font-size: 14px; }
+
+/* Still version, for when WebGL is unavailable. */
+.linen-still { position: absolute; left: 0; display: flex; }
+.linen-still-sheet { flex: none; background: #f4f1ea; }
+.linen-still-sheet img { width: 100%; height: 100%; object-fit: cover; }
