@@ -1,4 +1,4 @@
-.peephole { position: relative; width: 100%; height: 100%; font-feature-settings: normal; }
+.peephole { position: relative; width: 100%; height: 100%; font-feature-settings: normal; pointer-events: none; }
 .peephole-stage { position: sticky; top: -15vh; height: 115vh; max-height: 100%; overflow: hidden; background: var(--welcome-wall); color: var(--white); text-align: center; }
 .peephole-canvas, .peephole-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .peephole-still { object-fit: cover; }
@@ -9,5 +9,10 @@
 .peephole-subline { max-width: 520px; margin-top: 22px; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.45; }
 
 @media (max-width: 699.98px) {
+  /* The door rests low in a full-screen stage. Lifting the stage over the text above closes the gap that
+     would leave: door top = 100vh minus 70% of the door's height, and the door is 188.75vw tall. */
+  .peephole:not(.is-still) { --peephole-lift: min(0px, 132.13vw + 24px - 100vh); position: absolute; top: var(--peephole-lift); bottom: 0; height: auto; }
+  .peephole:not(.is-still) .peephole-stage { background: none; }
+  .peephole-stage { top: 0; height: 100vh; }
   .peephole-caption { top: calc(var(--peephole-eye-y, 40%) + 54px); font-size: 16px; }
 }

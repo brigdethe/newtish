@@ -13,9 +13,11 @@ const DOOR_PEEPHOLE = { x: 0.50845, y: 0.31229 };
 const DOOR_ASPECT = 710 / 1489;
 const DOOR_TOP = 24;
 const MOBILE_DOOR_WIDTH = 0.9;
-// On phones the lens starts to grow while the door is still scrolling in, with this much of it showing.
+// On phones the door stops with this much of it showing, and only then does the lens grow.
+// Peephole.css repeats this position in --peephole-lift.
 const MOBILE_DOOR_SHOWING = 0.7;
-const MOBILE_START_PROGRESS = 0.1;
+// The door holds still until this point of the scroll, when the lens starts to open.
+const HOLD = 0.08;
 
 const VERTEX = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p*0.5+0.5; gl_Position = vec4(p,0.,1.); }`;
 
@@ -26,7 +28,7 @@ uniform sampler2D tView; uniform sampler2D tDoor;
 uniform vec2 sView; uniform vec2 res;
 uniform vec2 center; uniform float radius; uniform float fish; uniform vec2 look;
 uniform vec4 doorRect; uniform float rimWidth;
-uniform vec3 brass, wall; uniform float vivid;
+uniform vec3 brass; uniform float vivid;
 
 // Like CSS object-fit: cover, zoomed by z.
 vec2 coverAtRatio(vec2 uv, vec2 img, float z, float ra){
@@ -42,7 +44,7 @@ void main(){
   vec2 d = px - center;
   float r = length(d);
   float ring = rimWidth;
-  vec3 col;
+  vec3 col; float alpha = 1.0;
   if(r < radius){
     // The view through the glass: bent, colour-split, darker at the rim, with a soft reflection.
     vec2 n = d/radius;
@@ -72,7 +74,7 @@ void main(){
     col += pow(clamp(light,0.0,1.0), 18.0)*0.28;
     col *= 0.85 + 0.15*h;
   } else {
-    // Composite genuine alpha onto the exact same wall as the text above.
+    // Transparent around the door, so the wall and the text above it show through.
     // Sampling outside the cutout must stay transparent rather than clamp its edges.
     vec2 doorUv = (px - doorRect.xy) / doorRect.zw;
     doorUv.y = 1.0 - doorUv.y;
@@ -81,12 +83,13 @@ void main(){
       door = texture2D(tDoor, doorUv);
     }
     float s = smoothstep(radius+ring, radius+ring+radius*0.9, r);
-    col = mix(wall, door.rgb*(0.82 + 0.18*s), door.a);
+    alpha = door.a;
+    col = door.rgb*(0.82 + 0.18*s)*alpha;
   }
-  gl_FragColor = vec4(col, 1.0);
+  gl_FragColor = vec4(col, alpha);
 }`;
 
-const UNIFORMS = ["tView", "tDoor", "sView", "res", "center", "radius", "fish", "look", "brass", "wall", "doorRect", "vivid", "rimWidth"] as const;
+const UNIFORMS = ["tView", "tDoor", "sView", "res", "center", "radius", "fish", "look", "brass", "doorRect", "vivid", "rimWidth"] as const;
 
 interface PeepholeProps {
   view: string;
@@ -112,15 +115,8 @@ export function Peephole({ view, door, caption, headline, subline }: PeepholePro
       const stageHeight = root.querySelector<HTMLElement>(".peephole-stage")?.offsetHeight ?? window.innerHeight;
       // Scroll the extra door height into view before starting the pinned reveal.
       const overflow = Math.max(0, stageHeight - window.innerHeight);
-      const end = overflow + Math.max(1, rect.height - stageHeight);
-      let start = overflow;
-      if (rect.width < 700) {
-        const doorHeight = (rect.width * MOBILE_DOOR_WIDTH) / DOOR_ASPECT;
-        const growFrom = doorHeight * MOBILE_DOOR_SHOWING + DOOR_TOP - window.innerHeight;
-        // Progress runs a little ahead of the visible growth, so begin it slightly sooner.
-        start = Math.min(overflow, (growFrom - end * MOBILE_START_PROGRESS) / (1 - MOBILE_START_PROGRESS));
-      }
-      progressRef.current = clamp((-rect.top - start) / (end - start), 0, 1);
+      const distance = Math.max(1, rect.height - stageHeight);
+      progressRef.current = clamp((-rect.top - overflow) / distance, 0, 1);
       setProgress(progressRef.current);
     };
     measure();
@@ -154,7 +150,6 @@ export function Peephole({ view, door, caption, headline, subline }: PeepholePro
     gl.uniform1i(u.tView, 0);
     gl.uniform1i(u.tDoor, 1);
     gl.uniform3f(u.brass, ...hexToRgb(BRASS));
-    gl.uniform3f(u.wall, ...hexToRgb(getComputedStyle(canvas).getPropertyValue("--welcome-wall").trim() || "#ececea"));
     const viewTexture = loadTexture(gl, view, [120, 170, 200]);
     const doorTexture = loadTexture(gl, door, [89, 48, 30]);
 
@@ -178,14 +173,15 @@ export function Peephole({ view, door, caption, headline, subline }: PeepholePro
       eased.y += (pointer.y - eased.y) * 0.06;
       eased.progress += (progressRef.current - eased.progress) * 0.12;
 
-      const open = smoothstep(0.08, 0.86, eased.progress);
+      const open = smoothstep(HOLD, 0.86, eased.progress);
       const closed = 1 - open; // fades out the lens distortion and the pointer drift
       const compact = width < 700;
       // Match the old photograph's visible door width; show its complete top frame.
       const baseDoorWidth = compact ? width * MOBILE_DOOR_WIDTH : 0.736 * Math.max(width, height * (2 / 3));
       const baseDoorHeight = baseDoorWidth / DOOR_ASPECT;
-      const eyeY = DOOR_TOP + baseDoorHeight * DOOR_PEEPHOLE.y;
-      const doorWidth = baseDoorWidth * (1 + eased.progress * 0.375);
+      const doorRest = compact ? Math.max(DOOR_TOP, height - baseDoorHeight * MOBILE_DOOR_SHOWING) : DOOR_TOP;
+      const eyeY = doorRest + baseDoorHeight * DOOR_PEEPHOLE.y;
+      const doorWidth = baseDoorWidth * (1 + clamp((eased.progress - HOLD) / (1 - HOLD), 0, 1) * 0.375);
       const doorHeight = doorWidth / DOOR_ASPECT;
       const doorTop = eyeY - doorHeight * DOOR_PEEPHOLE.y;
       const doorLeft = width * 0.5 - doorWidth * DOOR_PEEPHOLE.x;
@@ -230,7 +226,7 @@ export function Peephole({ view, door, caption, headline, subline }: PeepholePro
   const shade = (alpha: number) => `rgba(10, 14, 20, ${alpha * headlineReveal})`;
 
   return (
-    <div ref={rootRef} className="peephole">
+    <div ref={rootRef} className={webglFailed ? "peephole is-still" : "peephole"}>
       <div className="peephole-stage">
         {webglFailed ? <img className="peephole-still" src={view} alt="" /> : <canvas ref={canvasRef} className="peephole-canvas" />}
         <div className="peephole-caption" style={{ opacity: captionOpacity, transform: `translateY(${(1 - captionOpacity) * -20}px)` }}>

@@ -108,8 +108,10 @@
   .comfort-intro-description { max-width: 500px; }
 }
 
-@media (max-width: 374px) {
+/* Phones: narrower margins and photos leave room for bigger words, with every line still on one row. */
+@media (max-width: 599.98px) {
   .comfort-intro-with-door > .comfort-intro-wrap { padding-inline: 16px; }
-  .comfort-intro { padding-inline: 16px; }
-  .comfort-intro-photo { width: 1.2em; }
+  .comfort-intro-title { font-size: 9.2vw; gap: 10px; }
+  .comfort-intro-line { column-gap: 0.17em; }
+  .comfort-intro-photo { width: 1em; }
 }
