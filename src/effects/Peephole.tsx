@@ -11,6 +11,11 @@ const POINTER_TRAVEL = 6;
 // Viewer position in the transparent cutout, measured from its top left.
 const DOOR_PEEPHOLE = { x: 0.50845, y: 0.31229 };
 const DOOR_ASPECT = 710 / 1489;
+const DOOR_TOP = 24;
+const MOBILE_DOOR_WIDTH = 0.9;
+// On phones the lens starts to grow while the door is still scrolling in, with this much of it showing.
+const MOBILE_DOOR_SHOWING = 0.7;
+const MOBILE_START_PROGRESS = 0.1;
 
 const VERTEX = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p*0.5+0.5; gl_Position = vec4(p,0.,1.); }`;
 
@@ -107,8 +112,15 @@ export function Peephole({ view, door, caption, headline, subline }: PeepholePro
       const stageHeight = root.querySelector<HTMLElement>(".peephole-stage")?.offsetHeight ?? window.innerHeight;
       // Scroll the extra door height into view before starting the pinned reveal.
       const overflow = Math.max(0, stageHeight - window.innerHeight);
-      const distance = Math.max(1, rect.height - stageHeight);
-      progressRef.current = clamp((-rect.top - overflow) / distance, 0, 1);
+      const end = overflow + Math.max(1, rect.height - stageHeight);
+      let start = overflow;
+      if (rect.width < 700) {
+        const doorHeight = (rect.width * MOBILE_DOOR_WIDTH) / DOOR_ASPECT;
+        const growFrom = doorHeight * MOBILE_DOOR_SHOWING + DOOR_TOP - window.innerHeight;
+        // Progress runs a little ahead of the visible growth, so begin it slightly sooner.
+        start = Math.min(overflow, (growFrom - end * MOBILE_START_PROGRESS) / (1 - MOBILE_START_PROGRESS));
+      }
+      progressRef.current = clamp((-rect.top - start) / (end - start), 0, 1);
       setProgress(progressRef.current);
     };
     measure();
@@ -170,9 +182,9 @@ export function Peephole({ view, door, caption, headline, subline }: PeepholePro
       const closed = 1 - open; // fades out the lens distortion and the pointer drift
       const compact = width < 700;
       // Match the old photograph's visible door width; show its complete top frame.
-      const baseDoorWidth = compact ? width * 0.9 : 0.736 * Math.max(width, height * (2 / 3));
+      const baseDoorWidth = compact ? width * MOBILE_DOOR_WIDTH : 0.736 * Math.max(width, height * (2 / 3));
       const baseDoorHeight = baseDoorWidth / DOOR_ASPECT;
-      const eyeY = 24 + baseDoorHeight * DOOR_PEEPHOLE.y;
+      const eyeY = DOOR_TOP + baseDoorHeight * DOOR_PEEPHOLE.y;
       const doorWidth = baseDoorWidth * (1 + eased.progress * 0.375);
       const doorHeight = doorWidth / DOOR_ASPECT;
       const doorTop = eyeY - doorHeight * DOOR_PEEPHOLE.y;
