@@ -3,6 +3,7 @@
 .room-cover-shade { position: absolute; inset: 0; background: linear-gradient(rgba(10, 12, 16, 0.25) 0%, rgba(10, 12, 16, 0) 30%, rgba(10, 12, 16, 0.55) 100%); }
 .room-cover-title { position: relative; z-index: 1; color: var(--white); white-space: pre; }
 .room-cover-summary { position: relative; z-index: 1; width: 460px; color: var(--white-soft); }
+.room-cover-book { z-index: 1; margin-top: 10px; }
 
 .room-facts, .room-story, .room-gallery, .room-cta { position: relative; z-index: 1; width: 100%; background: var(--white); }
 

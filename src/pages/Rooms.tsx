@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
+import { BookingCta } from "../components/BookingCta";
 import { PageIntro } from "../components/PageIntro";
 import { Reveal } from "../components/Reveal";
 import { rooms, type Room } from "../content/rooms";
@@ -29,6 +30,7 @@ export default function Rooms() {
           ))}
         </div>
       </section>
+      <BookingCta />
     </>
   );
 }

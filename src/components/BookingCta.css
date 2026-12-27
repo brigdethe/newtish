@@ -1,0 +1,13 @@
+/* Overlaps the section above by 1px so no hairline shows between them on phones. */
+.booking-cta { position: relative; z-index: 1; margin-top: -1px; display: flex; flex-direction: column; align-items: center; gap: 28px; width: 100%; padding: 0 64px 160px; background: var(--white); }
+.booking-cta-title { width: 100%; max-width: 900px; text-align: center; }
+
+/* On the Gallery page it continues the green shutter wall. */
+.gallery-page .booking-cta { padding-top: 40px; background: transparent; }
+
+@media (max-width: 1199.98px) {
+  .booking-cta { padding: 0 40px 120px; }
+}
+@media (max-width: 809.98px) {
+  .booking-cta { padding: 0 24px 96px; }
+}

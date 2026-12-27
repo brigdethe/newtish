@@ -1,3 +1,4 @@
+import { BookingCta } from "../components/BookingCta";
 import { PageIntro } from "../components/PageIntro";
 import { shutterWindows } from "../content/experiences";
 import { Shutters } from "../effects/Shutters";
@@ -18,6 +19,7 @@ export default function Gallery() {
         intro="Nine comforts that come with your stay, each one behind a shutter."
       />
       <Shutters windows={shutterWindows} />
+      <BookingCta />
     </div>
   );
 }

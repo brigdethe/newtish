@@ -1,4 +1,5 @@
 import { BookingSection } from "../components/BookingSection";
+import { Button } from "../components/Button";
 import { ComfortIntro } from "../components/ComfortIntro";
 import { PhotoPanel } from "../components/PhotoPanel";
 import { Reveal } from "../components/Reveal";
@@ -41,6 +42,7 @@ export default function Home() {
           <Reveal className="home-rooms-note" delay={0.15}><p className="t-small">Every sheet is a room. Drag the line, or pick the one that suits you.</p></Reveal>
         </div>
         <div className="home-linen"><Linen sheets={sheets} /></div>
+        <Button to="/book">Book a room</Button>
       </section>
       {showWindows && <section className="home-experiences">
         <div className="home-experiences-heading">

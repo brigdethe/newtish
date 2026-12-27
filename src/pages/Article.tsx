@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { BookingCta } from "../components/BookingCta";
 import { articles, type Article as JournalArticle, type Block } from "../content/journal";
 import { photo } from "../lib/photo";
 import { usePageMeta } from "../lib/usePageMeta";
@@ -33,6 +34,7 @@ function ArticleView({ article }: { article: JournalArticle }) {
           {body.map((block, index) => <BodyBlock key={index} block={block} />)}
         </div>
       </div>
+      <BookingCta />
     </article>
   );
 }

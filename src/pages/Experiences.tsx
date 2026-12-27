@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { BookingCta } from "../components/BookingCta";
 import { PageIntro } from "../components/PageIntro";
 import { Reveal } from "../components/Reveal";
 import { experiences } from "../content/experiences";
@@ -45,6 +46,7 @@ export default function Experiences() {
           ))}
         </div>
       </section>
+      <BookingCta />
     </>
   );
 }
