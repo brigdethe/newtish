@@ -16,4 +16,5 @@ export const media = {
   tishaHotelDayNative: "https://ik.imagekit.io/fqsfbn5ad/tishaimages/TishaHotelDay.JPG?tr=f-webp:q-80",
   // The user-approved door edit, matched to Tisha's wood finish.
   door: "https://ik.imagekit.io/fqsfbn5ad/tishaimages/TishaDoor-walnut.png?tr=f-webp:q-80",
+  doorCutout: "/images/TishaDoor-transparent.webp",
 } as const;

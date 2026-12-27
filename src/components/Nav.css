@@ -105,7 +105,7 @@
 @media (max-width: 809.98px) {
   .nav-pill:is(.is-booking, .is-expanded) { min-height: 0; max-height: min(700px, calc(100dvh - 24px)); }
   .nav-pill.is-expanded { overflow: hidden; }
-  .nav-pill.is-expanded .nav-extension { display: grid; flex: 0 1 auto; grid-template-rows: repeat(5, 44px) auto clamp(160px, 45vw, 230px); overflow-y: auto; }
+  .nav-pill.is-expanded .nav-extension { display: grid; flex: 0 1 auto; grid-template-rows: repeat(6, 44px) auto clamp(160px, 45vw, 230px); overflow-y: auto; }
   .nav-extension-link { min-height: 0; }
   .nav-photo-pause { justify-self: end; align-self: end; margin-top: 0; }
   .nav-photo-carousel { position: relative; height: 100%; min-height: 0; overflow-y: hidden; align-items: stretch; scroll-snap-type: none; scroll-behavior: auto; }

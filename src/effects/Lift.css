@@ -5,18 +5,16 @@
 /* Name and caption. Font size is fitted in the component. */
 .lift-text { position: absolute; left: 48px; right: 200px; bottom: 44px; pointer-events: none; }
 .lift-name-clip { overflow: hidden; }
-.lift-name { font-weight: 500; line-height: .9; letter-spacing: -.045em; white-space: nowrap; animation: lift-rise 1.4s cubic-bezier(.2, .8, .2, 1) both; }
+.lift-name { font-weight: 500; line-height: .9; letter-spacing: -.045em; white-space: nowrap; }
+.lift-letter { display: inline-block; transform-origin: 50% 100%; }
 .lift-caption-clip { overflow: hidden; margin-top: 14px; }
-.lift-caption { max-width: 420px; font-size: 18px; font-weight: 400; line-height: 1.4; opacity: .92; animation: lift-rise 1.4s cubic-bezier(.2, .8, .2, 1) both; }
+.lift-caption { max-width: 420px; font-size: 18px; font-weight: 400; line-height: 1.4; opacity: .92; }
 .lift.is-static .lift-name, .lift.is-static .lift-caption { animation: none; }
-@keyframes lift-rise { from { transform: translateY(105%); } to { transform: translateY(0); } }
 
 /* Floor buttons */
 .lift-panel { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; padding: 16px 12px; border-radius: 999px; background: rgba(18, 20, 24, .24); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
 .lift-button { position: relative; width: 46px; height: 46px; padding: 0; border: none; border-radius: 46px; background: rgba(255, 255, 255, .14); color: var(--white); font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: normal; cursor: pointer; transition: background .5s, color .5s, transform .25s; }
 .lift-button.is-current { background: var(--tisha-green); color: #1b1b1f; }
-.lift-ring { position: absolute; left: -4px; top: -4px; transform: rotate(-90deg); pointer-events: none; }
-.lift-ring circle { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 1.5; }
 
 /* Still version, when WebGL is unavailable */
 .lift-still { position: absolute; inset: 0; }

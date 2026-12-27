@@ -1,22 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject, type TouchEvent } from "react";
+import { gsap } from "gsap";
 import type { Floor } from "../content/site";
 import { useElementSize } from "../lib/hooks";
-import { clamp, easeInOutCubic, easeOutQuart, hexToRgb } from "../lib/math";
+import { clamp } from "../lib/math";
 import { createProgram, fitCanvas, loadTexture, uniforms } from "../lib/webgl";
 import "./Lift.css";
 
-const SECONDS_PER_FLOOR = 3.5;
-const FLUTES = 46;
-const REFRACTION = 0.55;
-const FROST = 0.6;
-const GLASS_TINT = hexToRgb("#DDF3E4");
+const SECONDS_PER_FLOOR = 8;
 const NAME_SIZE = 200;
 
-// One ride: doors close, the car travels, doors open (ms).
-const DOORS_CLOSE = 700;
-const TRAVEL = 750;
-const DOORS_OPEN = 1150;
-const FIRST_OPENING = 1900;
+const TRANSITION_SECONDS = 1.35;
 
 const VERTEX_SHADER = `
 attribute vec2 p;
@@ -31,86 +24,25 @@ precision highp float;
 varying vec2 vUv;
 uniform sampler2D fromPhoto, toPhoto;
 uniform vec2 fromSize, toSize, resolution;
-uniform float arrived;       // 0 = current floor, 1 = next floor
-uniform float doorsOpen;     // 0 = shut, 1 = fully open
-uniform float zoom;
-uniform float flutes, refraction, frost;
-uniform vec3 tint;
-uniform float pointerX;
-uniform float travel, direction, travelSpeed;
-
-// object-fit: cover, zoomed about the centre
+uniform float arrived;
+uniform float direction, reducedMotion;
 vec2 cover(vec2 uv, vec2 photo) {
   float screenRatio = resolution.x / resolution.y;
   float photoRatio = photo.x / max(photo.y, 1.0);
   vec2 s = screenRatio > photoRatio ? vec2(1.0, photoRatio / screenRatio) : vec2(screenRatio / photoRatio, 1.0);
-  vec2 c = (uv - 0.5) * s / zoom + 0.5;
+  vec2 c = (uv - 0.5) * s + 0.5;
   return vec2(c.x, 1.0 - c.y);
 }
-
-// What is behind the doors: one floor, or two sliding past while travelling
-vec3 scene(vec2 uv) {
-  if (travel > 0.0) {
-    float y = uv.y - direction * travel;
-    if (y >= 0.0 && y <= 1.0) return texture2D(fromPhoto, cover(vec2(uv.x, y), fromSize)).rgb;
-    return texture2D(toPhoto, cover(vec2(uv.x, clamp(y + direction, 0.0, 1.0)), toSize)).rgb;
-  }
-  vec3 a = texture2D(fromPhoto, cover(uv, fromSize)).rgb;
-  vec3 b = texture2D(toPhoto, cover(uv, toSize)).rgb;
-  return mix(a, b, smoothstep(0.0, 1.0, arrived));
-}
-
 void main() {
-  vec2 uv = vUv;
-  float halfGap = 0.5 * doorsOpen;
-  float leftEdge = 0.5 - halfGap;
-  float rightEdge = 0.5 + halfGap;
-  bool onLeft = uv.x < leftEdge;
-  bool onRight = uv.x > rightEdge;
-  vec3 color;
-
-  if (onLeft || onRight) {
-    // Fluted glass: each vertical rib is a small lens
-    float doorX = (onLeft ? uv.x + halfGap : uv.x - halfGap) * resolution.x;
-    float ribWidth = max(resolution.x / flutes, 6.0);
-    float rib = fract(doorX / ribWidth);
-    float ribCentre = (floor(doorX / ribWidth) + 0.5) * ribWidth;
-    float x = (ribCentre + (rib - 0.5) * ribWidth * (1.0 - refraction * 1.6) + (pointerX - 0.5) * ribWidth * 1.4) / resolution.x;
-
-    float blur = frost * 0.012 + travelSpeed * 0.05;
-    vec3 sum = scene(vec2(x, uv.y));
-    sum += scene(vec2(x + blur * 0.6, uv.y + blur));
-    sum += scene(vec2(x - blur * 0.6, uv.y - blur));
-    sum += scene(vec2(x, uv.y + blur * 1.8));
-    sum += scene(vec2(x, uv.y - blur * 1.8));
-    sum += scene(vec2(x + blur * 1.2, uv.y));
-    sum += scene(vec2(x - blur * 1.2, uv.y));
-    color = sum / 7.0;
-
-    float shade = 0.86 + 0.22 * pow(sin(rib * 3.14159), 0.7) - 0.10 * smoothstep(0.88, 1.0, rib);
-    float highlight = smoothstep(0.30, 0.36, rib) * (1.0 - smoothstep(0.36, 0.46, rib)) * 0.22;
-    color = mix(color * shade + highlight, tint, 0.16);
-
-    // Bright line along the door's edge
-    float edge = (onLeft ? leftEdge - uv.x : uv.x - rightEdge) * resolution.x;
-    color += vec3(0.55) * (1.0 - smoothstep(0.0, 2.5, edge));
-    color *= 0.93 + 0.07 * smoothstep(0.0, 40.0, edge);
-  } else {
-    color = scene(uv);
-    float edge = min(uv.x - leftEdge, rightEdge - uv.x) * resolution.x;
-    if (doorsOpen < 0.999) color *= 0.78 + 0.22 * smoothstep(0.0, 90.0, edge);
-  }
-
-  // Dark seam where the shut doors meet
-  if (doorsOpen < 0.02) color *= 0.75 + 0.25 * smoothstep(0.0, 2.0, abs(uv.x - 0.5) * resolution.x);
-  gl_FragColor = vec4(color, 1.0);
+  float drift = 0.025 * (1.0 - reducedMotion);
+  vec3 current = texture2D(fromPhoto, cover(vUv + vec2(arrived * drift * direction, 0.0), fromSize)).rgb;
+  vec3 next = texture2D(toPhoto, cover(vUv - vec2((1.0 - arrived) * drift * direction, 0.0), toSize)).rgb;
+  float x = direction > 0.0 ? vUv.x : 1.0 - vUv.x;
+  float edge = mix(-0.2, 1.2, arrived);
+  float reveal = 1.0 - smoothstep(edge - 0.15, edge + 0.15, x);
+  gl_FragColor = vec4(mix(current, next, mix(reveal, arrived, reducedMotion)), 1.0);
 }`;
-
-const UNIFORMS = [
-  "toPhoto", "fromSize", "toSize", "resolution", "arrived", "doorsOpen", "zoom", "flutes", "refraction",
-  "frost", "tint", "pointerX", "travel", "direction", "travelSpeed",
-] as const;
-
+const UNIFORMS = ["toPhoto", "fromSize", "toSize", "resolution", "arrived", "direction", "reducedMotion"] as const;
 interface LiftEngine {
   /** Ride to a floor. Wraps around; ignored while already moving. */
   goTo: (floor: number) => void;
@@ -122,8 +54,6 @@ interface LiftEngine {
 interface EngineOptions {
   photos: string[];
   introDelay: number;
-  /** 0 to 1: how far through the wait before the next automatic ride. */
-  progress: { current: number };
   /** A ride has begun: light up its button. */
   onDepart: (floor: number) => void;
   /** Half way there: swap the name and caption. */
@@ -132,7 +62,7 @@ interface EngineOptions {
 
 /** Draws the lift and runs its rides. Returns null when WebGL is unavailable. */
 function startLift(canvas: HTMLCanvasElement, options: EngineOptions): LiftEngine | null {
-  const { photos, introDelay, progress, onDepart, onPass } = options;
+  const { photos, introDelay, onDepart, onPass } = options;
   const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false });
   const program = gl && createProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER);
   if (!gl || !program) return null;
@@ -146,83 +76,57 @@ function startLift(canvas: HTMLCanvasElement, options: EngineOptions): LiftEngin
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
   const u = uniforms(gl, program, UNIFORMS);
   gl.uniform1i(u.toPhoto, 1);
-  gl.uniform1f(u.refraction, REFRACTION);
-  gl.uniform1f(u.frost, FROST);
-  gl.uniform3f(u.tint, ...GLASS_TINT);
   const textures = photos.map((src) => loadTexture(gl, src, [40, 40, 44]));
 
   const openingStart = performance.now() + 450 + introDelay * 1000;
   let opening = true;
-  let ride: { start: number; to: number } | null = null;
+  let ride: { to: number } | null = null;
+  const transition = { value: 0 };
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let transitionTween: gsap.core.Tween | undefined;
+  let direction = 1;
   let floor = 0;
   let passedFloor = 0;
   let restedAt = 0;
-  let doorsOpen = 0;
   let arrived = 0;
-  let zoom = 1.1;
-  let travel = 0;
-  let travelSpeed = 0;
-  let direction = 1;
-  let pointerX = 0.5;
-  let pointerTarget = 0.5;
 
   const goTo = (target: number) => {
     const to = ((target % photos.length) + photos.length) % photos.length;
     if (ride || to === floor) return;
-    ride = { start: performance.now(), to };
+    direction = to > floor ? 1 : -1;
+    ride = { to };
+    transition.value = 0;
+    transitionTween = gsap.to(transition, { value: 1, duration: reducedMotion.matches ? 0.35 : TRANSITION_SECONDS, ease: "power3.inOut" });
     onDepart(to);
   };
 
   const updateRide = (now: number) => {
     if (!ride) return;
-    const elapsed = now - ride.start;
-    if (elapsed < DOORS_CLOSE) {
-      doorsOpen = 1 - easeInOutCubic(elapsed / DOORS_CLOSE);
-    } else if (elapsed < DOORS_CLOSE + TRAVEL) {
-      doorsOpen = 0;
-      const t = (elapsed - DOORS_CLOSE) / TRAVEL;
-      const next = easeInOutCubic(t);
-      travelSpeed = Math.abs(next - travel) * 18;
-      travel = next;
-      direction = ride.to > floor ? 1 : -1;
-      if (t > 0.5 && passedFloor !== ride.to) {
-        passedFloor = ride.to;
-        onPass(ride.to);
-      }
-    } else if (elapsed < DOORS_CLOSE + TRAVEL + DOORS_OPEN) {
-      const t = (elapsed - DOORS_CLOSE - TRAVEL) / DOORS_OPEN;
-      travel = 0;
-      travelSpeed = 0;
-      arrived = 1;
-      doorsOpen = easeInOutCubic(t);
-      zoom = 1.08 - 0.08 * easeOutQuart(t);
-    } else {
+    arrived = clamp(transition.value, 0, 1);
+    if (arrived >= 0.5 && passedFloor !== ride.to) {
+      passedFloor = ride.to;
+      onPass(ride.to);
+    }
+    if (arrived >= 1) {
       floor = ride.to;
-      travel = 0;
       arrived = 0;
-      doorsOpen = 1;
-      zoom = 1;
       ride = null;
       restedAt = now;
     }
   };
-
+  const nav = document.querySelector(".nav");
+  let previousFrame = performance.now();
   let frame = 0;
   const draw = (now: number) => {
     frame = requestAnimationFrame(draw);
     fitCanvas(canvas);
+    const elapsed = now - previousFrame;
+    previousFrame = now;
+    const navBusy = nav?.matches(":hover, :focus-within") || !!nav?.querySelector('[aria-expanded="true"]');
+    if (!ride && !opening && (navBusy || document.hidden)) restedAt += elapsed;
 
-    if (opening) {
-      const t = clamp((now - openingStart) / FIRST_OPENING, 0, 1);
-      doorsOpen = easeInOutCubic(t);
-      zoom = 1.1 - 0.1 * easeOutQuart(t);
-      if (t >= 1) {
-        opening = false;
-        restedAt = now;
-      }
-    }
+    if (opening && now >= openingStart) { opening = false; restedAt = now; }
     updateRide(now);
-    pointerX += (pointerTarget - pointerX) * 0.05;
 
     const from = textures[floor];
     const to = textures[ride ? ride.to : floor];
@@ -235,36 +139,22 @@ function startLift(canvas: HTMLCanvasElement, options: EngineOptions): LiftEngin
     gl.uniform2f(u.toSize, to.w, to.h);
     gl.uniform2f(u.resolution, canvas.width, canvas.height);
     gl.uniform1f(u.arrived, arrived);
-    gl.uniform1f(u.doorsOpen, doorsOpen);
-    gl.uniform1f(u.zoom, zoom);
-    gl.uniform1f(u.flutes, FLUTES * (canvas.clientWidth < 700 ? 0.55 : 1));
-    gl.uniform1f(u.pointerX, pointerX);
-    gl.uniform1f(u.travel, travel);
     gl.uniform1f(u.direction, direction);
-    gl.uniform1f(u.travelSpeed, clamp(travelSpeed, 0, 1));
+    gl.uniform1f(u.reducedMotion, reducedMotion.matches ? 1 : 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    if (ride) {
-      progress.current = 0;
-    } else if (!opening && photos.length > 1) {
-      progress.current = clamp((now - restedAt) / (SECONDS_PER_FLOOR * 1000), 0, 1);
-      if (progress.current >= 1) goTo(floor + 1);
+    if (!ride && !opening && !navBusy && !document.hidden && photos.length > 1) {
+      if (now - restedAt >= SECONDS_PER_FLOOR * 1000) goTo(floor + 1);
     }
   };
   frame = requestAnimationFrame(draw);
-
-  const onPointerMove = (event: PointerEvent) => {
-    const box = canvas.getBoundingClientRect();
-    pointerTarget = clamp((event.clientX - box.left) / box.width, 0, 1);
-  };
-  window.addEventListener("pointermove", onPointerMove);
 
   return {
     goTo,
     step: (by) => goTo(floor + by),
     dispose: () => {
+      transitionTween?.kill();
       cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", onPointerMove);
       textures.forEach((t) => gl.deleteTexture(t.tex));
       gl.deleteBuffer(quad);
       gl.deleteProgram(program);
@@ -286,29 +176,13 @@ function useFittedScale(clip: RefObject<HTMLElement | null>, text: RefObject<HTM
   return scale;
 }
 
-/** Ring around the lit button, filling up until the next automatic ride. */
-function ProgressRing({ progress, buttonSize }: { progress: RefObject<number>; buttonSize: number }) {
-  const [value, setValue] = useState(() => progress.current);
-  useEffect(() => {
-    const timer = window.setInterval(() => setValue(progress.current), 80);
-    return () => window.clearInterval(timer);
-  }, [progress]);
-  const size = buttonSize + 8;
-  const circumference = Math.PI * (buttonSize + 4);
-  return (
-    <svg className="lift-ring" width={size} height={size}>
-      <circle cx={size / 2} cy={size / 2} r={(buttonSize + 4) / 2} strokeDasharray={circumference} strokeDashoffset={circumference * (1 - value)} />
-    </svg>
-  );
-}
-
 export function Lift({ floors, introDelay = 0 }: { floors: Floor[]; introDelay?: number }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const clipRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLHeadingElement>(null);
+  const captionRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<LiftEngine | null>(null);
-  const progress = useRef(0);
   const touchStartY = useRef<number | null>(null);
 
   const [litFloor, setLitFloor] = useState(0);
@@ -326,9 +200,8 @@ export function Lift({ floors, introDelay = 0 }: { floors: Floor[]; introDelay?:
     const engine = startLift(canvasRef.current, {
       photos: floors.map((f) => f.image),
       introDelay,
-      progress,
-      onDepart: (floor) => { setHasRidden(true); setLitFloor(floor); },
-      onPass: setShownFloor,
+      onDepart: setLitFloor,
+      onPass: (floor) => { setHasRidden(true); setShownFloor(floor); },
     });
     if (!engine) {
       setWebglFailed(true);
@@ -343,6 +216,7 @@ export function Lift({ floors, introDelay = 0 }: { floors: Floor[]; introDelay?:
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.target instanceof Element && event.target.closest(".nav, input, textarea, select, [contenteditable]")) return;
       const box = rootRef.current?.getBoundingClientRect();
       if (!box || box.bottom < 0 || box.top > window.innerHeight) return;
       if (event.key === "ArrowUp") engineRef.current?.step(1);
@@ -362,7 +236,19 @@ export function Lift({ floors, introDelay = 0 }: { floors: Floor[]; introDelay?:
 
   const shown = floors[shownFloor];
   const textDelay = hasRidden ? 0 : introDelay + 0.7;
-  const buttonSize = compact ? 36 : 46;
+  useLayoutEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const letters = nameRef.current?.querySelectorAll(".lift-letter");
+    if (!letters?.length) return;
+    const timeline = gsap.timeline({ delay: textDelay });
+    timeline.fromTo(letters,
+      { opacity: 0, yPercent: reduced ? 0 : 110, rotation: reduced ? 0 : 5 },
+      { opacity: 1, yPercent: 0, rotation: 0, duration: reduced ? 0.2 : 0.85, stagger: reduced ? 0 : 0.04, ease: "power3.out" }, 0);
+    timeline.fromTo(captionRef.current,
+      { opacity: 0, y: reduced ? 0 : 18 },
+      { opacity: 0.92, y: 0, duration: reduced ? 0.2 : 0.8, ease: "power3.out" }, reduced ? 0 : 0.3);
+    return () => { timeline.kill(); };
+  }, [shownFloor, textDelay]);
   const press = (scale: number) => (event: { currentTarget: HTMLElement }) => { event.currentTarget.style.transform = `scale(${scale})`; };
 
   return (
@@ -370,8 +256,8 @@ export function Lift({ floors, introDelay = 0 }: { floors: Floor[]; introDelay?:
       {webglFailed ? (
         <div className="lift-still">
           <img src={floors[0].image} alt="" />
-          <div className="lift-still-door" />
-          <div className="lift-still-door" />
+
+
         </div>
       ) : (
         <canvas className="lift-canvas" ref={canvasRef} />
@@ -379,10 +265,14 @@ export function Lift({ floors, introDelay = 0 }: { floors: Floor[]; introDelay?:
       <div className="lift-shade" />
       <div className="lift-text">
         <div className="lift-name-clip" ref={clipRef} style={{ paddingBottom: nameSize * 0.08 }}>
-          <h1 className="lift-name" ref={nameRef} key={shownFloor} style={{ fontSize: nameSize * nameScale, animationDelay: `${textDelay}s` }}>{shown.name}</h1>
+          <h1 className="lift-name" ref={nameRef} key={shownFloor} aria-label={shown.name} style={{ fontSize: nameSize * nameScale }}>
+            {Array.from(shown.name).map((letter, index) => (
+              <span className="lift-letter" aria-hidden="true" key={index}>{letter === " " ? "\u00a0" : letter}</span>
+            ))}
+          </h1>
         </div>
         <div className="lift-caption-clip">
-          <div className="lift-caption" key={shownFloor} style={{ animationDelay: `${textDelay + 0.15}s` }}>{shown.caption}</div>
+          <div className="lift-caption" ref={captionRef} key={shownFloor}>{shown.caption}</div>
         </div>
       </div>
       <div className="lift-panel">
@@ -392,7 +282,6 @@ export function Lift({ floors, introDelay = 0 }: { floors: Floor[]; introDelay?:
             <button type="button" className={`lift-button${lit ? " is-current" : ""}`} key={floor.name} aria-label={`Go to ${floor.name}`}
               onClick={() => engineRef.current?.goTo(index)} onMouseDown={press(0.92)} onMouseUp={press(1)} onMouseLeave={press(1)}>
               {floor.button}
-              {lit && !webglFailed && <ProgressRing progress={progress} buttonSize={buttonSize} />}
             </button>
           );
         }).reverse()}

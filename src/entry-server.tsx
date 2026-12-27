@@ -12,6 +12,7 @@ export const pages = [
   { path: "/", picture: media.liftLobby },
   { path: "/rooms", picture: media.tishaMasterRoom },
   { path: "/experiences", picture: media.tishaStandardRoom },
+  { path: "/gallery", picture: media.tishaMasterRoom },
   { path: "/journal", picture: media.tishaHotelDayNative },
   { path: "/book", picture: media.tishaHotelSideNight },
   { path: "/groups", picture: media.tishaHotelDayNative },

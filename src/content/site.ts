@@ -5,6 +5,7 @@ export const site = {
   nav: [
     { label: "Rooms", to: "/rooms" },
     { label: "Comforts", to: "/experiences" },
+    { label: "Gallery", to: "/gallery" },
     { label: "Guide", to: "/journal" },
   ],
   phone: { label: "+233 24 170 3838", href: "tel:+233241703838" },

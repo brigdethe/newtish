@@ -5,6 +5,7 @@ import { Nav } from "./components/Nav";
 import Article from "./pages/Article";
 import Book from "./pages/Book";
 import Experiences from "./pages/Experiences";
+import Gallery from "./pages/Gallery";
 import Home from "./pages/Home";
 import Journal from "./pages/Journal";
 import NotFound from "./pages/NotFound";
@@ -36,6 +37,7 @@ export function App() {
           <Route path="/rooms" element={<Rooms />} />
           <Route path="/rooms/:slug" element={<Room />} />
           <Route path="/experiences" element={<Experiences />} />
+          <Route path="/gallery" element={<Gallery />} />
           <Route path="/journal" element={<Journal />} />
           <Route path="/journal/:slug" element={<Article />} />
           <Route path="/book" element={<Book />} />

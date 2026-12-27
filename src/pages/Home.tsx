@@ -1,4 +1,5 @@
 import { BookingSection } from "../components/BookingSection";
+import { ComfortIntro } from "../components/ComfortIntro";
 import { PhotoPanel } from "../components/PhotoPanel";
 import { Reveal } from "../components/Reveal";
 import { shutterWindows } from "../content/experiences";
@@ -16,6 +17,9 @@ import "./Home.css";
 
 const sheets = rooms.map((r) => ({ image: r.cover, title: r.name, detail: `From ${r.price} a night`, to: `/rooms/${r.slug}` }));
 
+// Keep the original shutters available while the quieter introduction is in use.
+const showWindows = false;
+
 const metaTitle = "Tisha Hotel, your home away from home in Asuaba";
 const metaDescription = "Tisha Hotel is a comfortable hotel in Asuaba, next to Adeiso. Junior Suite, Standard Room and Master Room from GH₵350 a night, with free WiFi, DStv, 24-hour power and security.";
 
@@ -24,11 +28,13 @@ export default function Home() {
   return (
     <>
       <div className="home-lift"><Lift floors={floors} introDelay={2.9} /></div>
-      <div className="home-peephole">
-        <Peephole view={media.tishaMasterRoom} door={media.door} caption="Someone left the light on for you"
-          headline="Your home away from home"
-          subline="A comfortable hotel in Asuaba, next to Adeiso, with someone at the front desk day and night." />
-      </div>
+      <ComfortIntro>
+        <div className="home-peephole">
+          <Peephole view={media.tishaMasterRoom} door={media.doorCutout} caption="Someone left the light on for you"
+            headline="Your home away from home"
+            subline="A comfortable hotel in Asuaba, next to Adeiso, with someone at the front desk day and night." />
+        </div>
+      </ComfortIntro>
       <section className="home-rooms">
         <div className="home-rooms-heading">
           <Reveal className="home-rooms-title"><h2 className="t-h2">Rooms, ready when you are</h2></Reveal>
@@ -36,14 +42,14 @@ export default function Home() {
         </div>
         <div className="home-linen"><Linen sheets={sheets} /></div>
       </section>
-      <section className="home-experiences">
+      {showWindows && <section className="home-experiences">
         <div className="home-experiences-heading">
           <Reveal><h1 className="t-h1">Open a window</h1></Reveal>
           <Reveal delay={0.15}><p className="t-body">Nine comforts that come with your stay, each one behind a shutter.</p></Reveal>
           <div className="home-experiences-spacer" />
         </div>
         <Shutters windows={shutterWindows} />
-      </section>
+      </section>}
       <section className="home-dining">
         {dining.map((d) => <div className="home-dining-panel" key={d.title}><PhotoPanel {...d} /></div>)}
       </section>

@@ -1,0 +1,115 @@
+.comfort-intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 140px 32px;
+  overflow: clip;
+  background: var(--welcome-wall);
+  color: var(--ink);
+}
+
+.comfort-intro-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+  width: 100%;
+  max-width: 1320px;
+  text-align: center;
+}
+
+/* The door belongs to this same wall, rather than a separate photographic panel. */
+.comfort-intro.comfort-intro-with-door { display: block; padding: 0; }
+.comfort-intro-with-door > .comfort-intro-wrap {
+  max-width: 1384px;
+  margin-inline: auto;
+  padding: 140px 32px 64px;
+}
+
+.comfort-intro-title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  font-family: var(--sans);
+  font-size: clamp(32px, 7.2vw, 112px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.comfort-intro-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.2em;
+  row-gap: 0.08em;
+}
+
+.comfort-intro-word {
+  display: inline-flex;
+  /* The tight letter spacing pulls each box in over its last letter, so the mask
+     needs room on every side. The equal negative margin keeps the layout the same. */
+  padding: 0.2em 0.12em;
+  margin: -0.2em -0.12em;
+  overflow: clip;
+}
+
+.comfort-intro-word-inner { display: inline-block; transform-origin: left bottom; }
+
+.comfort-intro-photo {
+  display: inline-flex;
+  flex: none;
+  width: 2em;
+  height: 0.8em;
+  overflow: hidden;
+  border-radius: 4px;
+  vertical-align: middle;
+  isolation: isolate;
+}
+
+.comfort-intro-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.comfort-intro-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+}
+
+.comfort-intro-book { background-color: var(--tisha-green); color: var(--ink); }
+.comfort-intro-book:focus-visible { outline: 2px solid var(--tisha-deep); outline-offset: 4px; }
+
+@media (hover: hover) {
+  .comfort-intro-book:hover { background-color: var(--tisha-deep); color: var(--white); }
+}
+
+.comfort-intro-description {
+  width: 100%;
+  max-width: 640px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+@media (max-width: 809.98px) {
+  .comfort-intro-with-door > .comfort-intro-wrap { padding: 96px 24px 48px; }
+  .comfort-intro { min-height: auto; padding: 96px 24px; }
+  .comfort-intro-wrap { gap: 40px; }
+  .comfort-intro-title { font-size: clamp(30px, 7.2vw, 58px); gap: 8px; }
+  .comfort-intro-photo { width: 1.5em; }
+  .comfort-intro-description { max-width: 500px; }
+}
+
+@media (max-width: 374px) {
+  .comfort-intro-with-door > .comfort-intro-wrap { padding-inline: 16px; }
+  .comfort-intro { padding-inline: 16px; }
+  .comfort-intro-photo { width: 1.2em; }
+}

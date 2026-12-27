@@ -8,8 +8,9 @@ const MOBILE_LENS_SIZE = 18;
 const FISHEYE = 0.65;
 const BRASS = "#C9A15B";
 const POINTER_TRAVEL = 6;
-// Position of the existing viewer in the walnut door photograph, measured from its top left.
-const DOOR_PEEPHOLE = { x: 0.497, y: 0.438 };
+// Viewer position in the transparent cutout, measured from its top left.
+const DOOR_PEEPHOLE = { x: 0.50845, y: 0.31229 };
+const DOOR_ASPECT = 710 / 1489;
 
 const VERTEX = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p*0.5+0.5; gl_Position = vec4(p,0.,1.); }`;
 
@@ -17,10 +18,10 @@ const FRAGMENT = `
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D tView; uniform sampler2D tDoor;
-uniform vec2 sView; uniform vec2 sDoor; uniform vec2 res;
+uniform vec2 sView; uniform vec2 res;
 uniform vec2 center; uniform float radius; uniform float fish; uniform vec2 look;
-uniform vec2 doorAnchor, doorCenter; uniform float rimWidth;
-uniform vec3 brass; uniform float doorZoom; uniform float vivid;
+uniform vec4 doorRect; uniform float rimWidth;
+uniform vec3 brass, wall; uniform float vivid;
 
 // Like CSS object-fit: cover, zoomed by z.
 vec2 coverAtRatio(vec2 uv, vec2 img, float z, float ra){
@@ -66,17 +67,21 @@ void main(){
     col += pow(clamp(light,0.0,1.0), 18.0)*0.28;
     col *= 0.85 + 0.15*h;
   } else {
-    // The door, shaded around the ring.
-    // Reframe around the actual door viewer so the lens stays aligned on every aspect ratio.
-    vec2 doorUv = cover(vUv - doorCenter + vec2(0.5), sDoor, doorZoom) + doorAnchor - vec2(0.5);
-    vec3 door = texture2D(tDoor, doorUv).rgb;
+    // Composite genuine alpha onto the exact same wall as the text above.
+    // Sampling outside the cutout must stay transparent rather than clamp its edges.
+    vec2 doorUv = (px - doorRect.xy) / doorRect.zw;
+    doorUv.y = 1.0 - doorUv.y;
+    vec4 door = vec4(0.0);
+    if (doorUv.x >= 0.0 && doorUv.x <= 1.0 && doorUv.y >= 0.0 && doorUv.y <= 1.0) {
+      door = texture2D(tDoor, doorUv);
+    }
     float s = smoothstep(radius+ring, radius+ring+radius*0.9, r);
-    col = door*(0.82 + 0.18*s);
+    col = mix(wall, door.rgb*(0.82 + 0.18*s), door.a);
   }
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-const UNIFORMS = ["tView", "tDoor", "sView", "sDoor", "res", "center", "radius", "fish", "look", "brass", "doorZoom", "vivid", "doorAnchor", "doorCenter", "rimWidth"] as const;
+const UNIFORMS = ["tView", "tDoor", "sView", "res", "center", "radius", "fish", "look", "brass", "wall", "doorRect", "vivid", "rimWidth"] as const;
 
 interface PeepholeProps {
   view: string;
@@ -99,8 +104,11 @@ export function Peephole({ view, door, caption, headline, subline }: PeepholePro
       const root = rootRef.current;
       if (!root) return;
       const rect = root.getBoundingClientRect();
-      const distance = Math.max(1, rect.height - window.innerHeight);
-      progressRef.current = clamp(-rect.top / distance, 0, 1);
+      const stageHeight = root.querySelector<HTMLElement>(".peephole-stage")?.offsetHeight ?? window.innerHeight;
+      // Scroll the extra door height into view before starting the pinned reveal.
+      const overflow = Math.max(0, stageHeight - window.innerHeight);
+      const distance = Math.max(1, rect.height - stageHeight);
+      progressRef.current = clamp((-rect.top - overflow) / distance, 0, 1);
       setProgress(progressRef.current);
     };
     measure();
@@ -134,7 +142,7 @@ export function Peephole({ view, door, caption, headline, subline }: PeepholePro
     gl.uniform1i(u.tView, 0);
     gl.uniform1i(u.tDoor, 1);
     gl.uniform3f(u.brass, ...hexToRgb(BRASS));
-    gl.uniform2f(u.doorAnchor, DOOR_PEEPHOLE.x, DOOR_PEEPHOLE.y);
+    gl.uniform3f(u.wall, ...hexToRgb(getComputedStyle(canvas).getPropertyValue("--welcome-wall").trim() || "#ececea"));
     const viewTexture = loadTexture(gl, view, [120, 170, 200]);
     const doorTexture = loadTexture(gl, door, [89, 48, 30]);
 
@@ -161,7 +169,16 @@ export function Peephole({ view, door, caption, headline, subline }: PeepholePro
       const open = smoothstep(0.08, 0.86, eased.progress);
       const closed = 1 - open; // fades out the lens distortion and the pointer drift
       const compact = width < 700;
-      const eyeLevel = compact ? 0.4 : 0.38;
+      // Match the old photograph's visible door width; show its complete top frame.
+      const baseDoorWidth = compact ? width * 0.9 : 0.736 * Math.max(width, height * (2 / 3));
+      const baseDoorHeight = baseDoorWidth / DOOR_ASPECT;
+      const eyeY = 24 + baseDoorHeight * DOOR_PEEPHOLE.y;
+      const doorWidth = baseDoorWidth * (1 + eased.progress * 0.375);
+      const doorHeight = doorWidth / DOOR_ASPECT;
+      const doorTop = eyeY - doorHeight * DOOR_PEEPHOLE.y;
+      const doorLeft = width * 0.5 - doorWidth * DOOR_PEEPHOLE.x;
+      const stage = canvas.parentElement;
+      if (stage) stage.style.setProperty("--peephole-eye-y", `${eyeY}px`);
       const startRadius = (compact ? MOBILE_LENS_SIZE : LENS_SIZE) * dpr;
       const fullRadius = Math.hypot(width, height) * dpr * 0.62;
 
@@ -171,16 +188,14 @@ export function Peephole({ view, door, caption, headline, subline }: PeepholePro
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, doorTexture.tex);
       gl.uniform2f(u.sView, viewTexture.w, viewTexture.h);
-      gl.uniform2f(u.sDoor, doorTexture.w, doorTexture.h);
       gl.uniform2f(u.res, canvas.width, canvas.height);
-      gl.uniform2f(u.doorCenter, 0.5, 1 - eyeLevel);
+      gl.uniform4f(u.doorRect, doorLeft * dpr, (height - doorTop - doorHeight) * dpr, doorWidth * dpr, doorHeight * dpr);
       gl.uniform1f(u.rimWidth, 4 * dpr);
-      const centreY = height * (1 - eyeLevel + (eyeLevel - 0.5) * open);
+      const centreY = height - eyeY + (eyeY - height * 0.5) * open;
       gl.uniform2f(u.center, (width / 2 + eased.x * POINTER_TRAVEL * closed) * dpr, (centreY - eased.y * POINTER_TRAVEL * closed) * dpr);
       gl.uniform1f(u.radius, startRadius + (fullRadius - startRadius) * open * open);
       gl.uniform1f(u.fish, FISHEYE * closed);
       gl.uniform2f(u.look, eased.x * closed, -eased.y * closed);
-      gl.uniform1f(u.doorZoom, 1.6 + eased.progress * 0.6);
       gl.uniform1f(u.vivid, open);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };

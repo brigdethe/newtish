@@ -99,7 +99,7 @@ export function PostcardIntro({ images, brand }: { images: string[]; brand: stri
       top: pileCentre - cardHeight / 2,
       width: cardWidth,
       height: cardHeight,
-      padding: Math.max(8, cardWidth * 0.045),
+      padding: Math.max(3, cardWidth * 0.018),
       transform: dealt ? landed : below,
       transitionDelay: opening ? undefined : `${index * STAGGER}s, 0s`,
     };
@@ -120,3 +120,4 @@ export function PostcardIntro({ images, brand }: { images: string[]; brand: stri
     </div>
   );
 }
+
