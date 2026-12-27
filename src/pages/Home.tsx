@@ -42,7 +42,7 @@ export default function Home() {
           <Reveal className="home-rooms-note" delay={0.15}><p className="t-small">Every sheet is a room. Drag the line, or pick the one that suits you.</p></Reveal>
         </div>
         <div className="home-linen"><Linen sheets={sheets} /></div>
-        <Button to="/book">Book a room</Button>
+        <Button to="/book" variant="book">Book a room</Button>
       </section>
       {showWindows && <section className="home-experiences">
         <div className="home-experiences-heading">
@@ -53,7 +53,7 @@ export default function Home() {
         <Shutters windows={shutterWindows} />
       </section>}
       <section className="home-dining">
-        {dining.map((d) => <div className="home-dining-panel" key={d.title}><PhotoPanel {...d} /></div>)}
+        {dining.map((d) => <div className="home-dining-panel" key={d.title}><PhotoPanel {...d} stacked /></div>)}
       </section>
       <section className="home-guestbook"><div><Guestbook notes={notes} /></div></section>
       <BookingSection />

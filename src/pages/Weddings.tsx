@@ -78,7 +78,7 @@ export default function Weddings() {
 
       <section className="weddings-cta">
         <Reveal className="weddings-cta-title" amount={REVEAL_AMOUNT}><h2 className="t-h2">{callToAction.title}</h2></Reveal>
-        <Button to="/book">{callToAction.button}</Button>
+        <Button to="/book" variant="book">{callToAction.button}</Button>
       </section>
     </>
   );

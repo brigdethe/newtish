@@ -14,6 +14,8 @@
   --tisha-pale: #ebf7ef;
   --tisha-mid: #6dbb8a;
   --tisha-deep: #005826;
+  /* The gold in the hotel's logo. Kept for booking buttons only, so they always stand out. */
+  --tisha-gold: #fbc31e;
   --white: #fff;
   --white-soft: rgba(255, 255, 255, 0.86);
   --white-glass: rgba(255, 255, 255, 0.22);

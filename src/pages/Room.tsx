@@ -24,7 +24,7 @@ function RoomPage({ room }: { room: RoomContent }) {
         <div className="room-cover-shade" />
         <h1 className="t-h1 room-cover-title">{room.name}</h1>
         <p className="t-body room-cover-summary">{room.summary}</p>
-        <Button to="/book" variant="light" className="room-cover-book">Book this room</Button>
+        <Button to="/book" variant="book" className="room-cover-book">Book this room</Button>
       </header>
 
       <section className="room-facts">
@@ -55,7 +55,7 @@ function RoomPage({ room }: { room: RoomContent }) {
 
       <section className="room-cta">
         <h2 className="t-h2 room-cta-title">Shall we keep it for you?</h2>
-        <Button to="/book">Request this room</Button>
+        <Button to="/book" variant="book">Request this room</Button>
       </section>
     </>
   );

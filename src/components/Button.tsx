@@ -7,7 +7,7 @@ interface Props {
   /** Internal path. When given, the button is a link. */
   to?: string;
   type?: "submit" | "button";
-  variant?: "primary" | "secondary" | "light";
+  variant?: "primary" | "secondary" | "light" | "book";
   disabled?: boolean;
   onClick?: MouseEventHandler<HTMLElement>;
   className?: string;

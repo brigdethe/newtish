@@ -96,7 +96,7 @@ export function ComfortIntro({ children }: { children?: ReactNode }) {
             air conditioning, free WiFi and someone at reception, day and night.
             Whether you’re here for work or a little time away, make yourself at home.
           </p>
-          <Button to="/book" className="comfort-intro-book">Book a room</Button>
+          <Button to="/book" variant="book">Book a room</Button>
         </div>
       </div>
       {children}

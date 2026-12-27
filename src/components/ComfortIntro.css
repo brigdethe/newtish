@@ -82,13 +82,6 @@
   width: 100%;
 }
 
-.comfort-intro-book { background-color: var(--tisha-green); color: var(--ink); }
-.comfort-intro-book:focus-visible { outline: 2px solid var(--tisha-deep); outline-offset: 4px; }
-
-@media (hover: hover) {
-  .comfort-intro-book:hover { background-color: var(--tisha-deep); color: var(--white); }
-}
-
 .comfort-intro-description {
   width: 100%;
   max-width: 640px;

@@ -41,6 +41,11 @@
   overflow-wrap: break-word;
 }
 
+/* Clears the menu bar that floats over the top of the screen. */
+.photo-panel-stacked { justify-content: flex-start; padding-top: 136px; }
+.photo-panel-stacked .photo-panel-shade { background: linear-gradient(180deg, rgba(10, 12, 16, 0.66) 0%, rgba(10, 12, 16, 0.5) 38%, rgba(10, 12, 16, 0) 72%); }
+
 @media (max-width: 809.98px) {
   .photo-panel { padding: 24px; }
+  .photo-panel-stacked { padding-top: 104px; }
 }

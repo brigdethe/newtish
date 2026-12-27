@@ -21,11 +21,14 @@
 .button-primary { background-color: var(--ink); color: var(--white); }
 .button-secondary { background-color: var(--white); color: var(--ink); }
 .button-light { background-color: var(--white); color: var(--ink); }
+.button-book { background-color: var(--tisha-gold); color: var(--ink); }
+.button-book:focus-visible { outline: 2px solid var(--tisha-deep); outline-offset: 4px; }
 
 @media (hover: hover) {
   .button-primary:hover { background-color: var(--tisha-green); color: var(--tisha-deep); }
   .button-secondary:hover { background-color: var(--ink); color: var(--white); }
   .button-light:hover { background-color: var(--tisha-green); }
+  .button-book:hover { background-color: var(--tisha-deep); color: var(--white); }
 }
 
 /* Drawn over the fill, so the outline does not change the button's size. */

@@ -37,10 +37,12 @@
   height: 40px;
   padding: 0 20px;
   border-radius: 999px;
-  background: var(--tisha-green);
+  background: var(--tisha-gold);
   color: var(--ink);
+  transition: background-color .3s, color .3s;
   will-change: transform;
 }
+@media (hover: hover) { .nav-book:hover { background: var(--tisha-deep); color: var(--white); } }
 
 @media (max-width: 809.98px) {
   .nav { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
