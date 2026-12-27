@@ -14,6 +14,14 @@ export const site = {
   map: "https://maps.google.com/?q=Tisha+Hotel+Asuaba",
 };
 
+/** Plain facts at the foot of the phone menu's links. */
+export const menuDetails = [
+  { label: "Find us", lines: ["Asuaba, next to Adeiso", "GPS GW-2338-8629"] },
+  { label: "Reception, 24 hours", lines: ["+233 24 170 3838", "+233 24 749 1908"] },
+  { label: "Check-in", lines: ["From 2:00 PM"] },
+  { label: "Check-out", lines: ["By 12:00 PM"] },
+];
+
 export interface Floor { name: string; caption: string; image: string }
 export const floors: Floor[] = [
   { name: "Tisha Hotel", caption: "A comfortable hotel in Asuaba, next to Adeiso.", image: media.liftLobby },

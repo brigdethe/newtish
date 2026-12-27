@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Note } from "../content/site";
 import { useElementSize } from "../lib/hooks";
+import { LocationText } from "../components/LocationText";
 import "./Guestbook.css";
 
 const SECONDS_PER_NOTE = 7;
@@ -55,7 +56,7 @@ export function Guestbook({ notes }: { notes: Note[] }) {
             {note.name}
           </div>
         </div>
-        <div className="guestbook-stay">{note.stay}</div>
+        <div className="guestbook-stay"><LocationText>{note.stay}</LocationText></div>
       </div>
       {notes.length > 1 && (
         <div className="guestbook-dots">

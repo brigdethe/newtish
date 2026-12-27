@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { media } from "../content/media";
 import { site } from "../content/site";
 import { Button } from "./Button";
+import { LocationText } from "./LocationText";
 import "./Footer.css";
 
 /** Tisha's illuminated exterior stays put while the page above slides off it. */
@@ -21,8 +22,8 @@ export function Footer() {
       <div className="footer-details t-nav">
         <div className="footer-column">
           <p className="footer-label">Tisha Hotel</p>
-          <p>Asuaba, next to Adeiso</p>
-          <p>GPS GW-2338-8629</p>
+          <p><LocationText>Asuaba, next to Adeiso</LocationText></p>
+          <p><LocationText>GPS GW-2338-8629</LocationText></p>
         </div>
         <div className="footer-column">
           <p className="footer-label">Call us any time</p>

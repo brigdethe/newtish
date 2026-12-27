@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { BookingCta } from "../components/BookingCta";
+import { LocationText } from "../components/LocationText";
 import { articles, type Article as JournalArticle, type Block } from "../content/journal";
 import { photo } from "../lib/photo";
 import { usePageMeta } from "../lib/usePageMeta";
@@ -46,6 +47,6 @@ function BodyBlock({ block }: { block: Block }) {
     case "link-p":
       return <p className="t-body">{block.text}<Link to={block.to}>{block.linkText}</Link>{block.after}</p>;
     case "p":
-      return <p className="t-body">{block.text}</p>;
+      return <p className="t-body"><LocationText>{block.text}</LocationText></p>;
   }
 }

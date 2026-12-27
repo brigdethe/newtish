@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { media } from "../content/media";
 import { Button } from "./Button";
+import { LocationText } from "./LocationText";
 import "./ComfortIntro.css";
 
 const statement = "From restful nights to warm welcomes, every stay is made of little comforts, quiet moments and a place to feel at home.";
@@ -92,7 +93,7 @@ export function ComfortIntro({ children }: { children?: ReactNode }) {
         </h2>
         <div className="comfort-intro-footer">
           <p className="comfort-intro-description">
-            Settle into Tisha Hotel in Asuaba, next to Adeiso. A comfortable room,
+            Settle into Tisha Hotel in <LocationText>Asuaba, next to Adeiso</LocationText>. A comfortable room,
             air conditioning, free WiFi and someone at reception, day and night.
             Whether you’re here for work or a little time away, make yourself at home.
           </p>

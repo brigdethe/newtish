@@ -2,8 +2,9 @@ import { motion } from "motion/react";
 import { StayPicker } from "./StayPicker";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { site } from "../content/site";
+import { menuDetails, site } from "../content/site";
 import { media } from "../content/media";
+import { LocationText } from "./LocationText";
 import "./Nav.css";
 
 const MotionButton = motion.button;
@@ -114,6 +115,14 @@ export function Nav() {
               {link.label}
             </NavLink>
           ))}
+          <dl className="nav-details">
+            {menuDetails.map(({ label, lines }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                {lines.map((line) => <dd key={line}><LocationText hidden={!expanded}>{line}</LocationText></dd>)}
+              </div>
+            ))}
+          </dl>
           <button className="nav-photo-pause" type="button" aria-pressed={photosPaused} onClick={() => setPhotosPaused((paused) => !paused)}>
             {photosPaused ? "Play photos" : "Pause photos"}
           </button>

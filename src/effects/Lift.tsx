@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject, type TouchEvent } from "react";
 import { gsap } from "gsap";
+import { LocationText } from "../components/LocationText";
 import type { Floor } from "../content/site";
 import { useElementSize } from "../lib/hooks";
 import { clamp } from "../lib/math";
@@ -281,7 +282,7 @@ export function Lift({ floors, introDelay = 0 }: { floors: Floor[]; introDelay?:
           </h1>
         </div>
         <div className="lift-caption-clip">
-          <div className="lift-caption" ref={captionRef} key={shownFloor}>{shown.caption}</div>
+          <div className="lift-caption" ref={captionRef} key={shownFloor}><LocationText>{shown.caption}</LocationText></div>
         </div>
       </div>
       <div className="lift-panel">

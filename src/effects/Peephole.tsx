@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { LocationText } from "../components/LocationText";
 import { clamp, hexToRgb, smoothstep } from "../lib/math";
 import { createProgram, fitCanvas, loadTexture, uniforms } from "../lib/webgl";
 import "./Peephole.css";
@@ -236,7 +237,7 @@ export function Peephole({ view, door, caption, headline, subline }: PeepholePro
           <div className="peephole-headline-mask">
             <h2 className="peephole-headline" style={{ transform: `translateY(${(1 - headlineReveal) * 105}%)` }}>{headline}</h2>
           </div>
-          <div className="peephole-subline" style={{ opacity: sublineOpacity }}>{subline}</div>
+          <div className="peephole-subline" style={{ opacity: sublineOpacity }}><LocationText hidden={sublineOpacity < 0.5}>{subline}</LocationText></div>
         </div>
       </div>
     </div>

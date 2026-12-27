@@ -1,0 +1,5 @@
+/* Some of the text around these links ignores clicks, so the link turns them back on for itself. */
+.location-link { pointer-events: auto; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.location-link.is-hidden { pointer-events: none; }
+.location-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+@media (hover: hover) { .location-link:hover { text-decoration-thickness: 2px; } }

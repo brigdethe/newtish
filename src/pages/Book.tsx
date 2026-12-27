@@ -1,4 +1,5 @@
 import { BookingSection } from "../components/BookingSection";
+import { LocationText } from "../components/LocationText";
 import { Reveal } from "../components/Reveal";
 import { faq } from "../content/faq";
 import { usePageMeta } from "../lib/usePageMeta";
@@ -18,7 +19,7 @@ export default function Book() {
           {faq.map(({ question, answer }) => (
             <Reveal className="book-faq-item" amount={0.2} key={question}>
               <h3 className="t-h4">{question}</h3>
-              <p className="t-body book-faq-answer">{answer}</p>
+              <p className="t-body book-faq-answer"><LocationText>{answer}</LocationText></p>
             </Reveal>
           ))}
         </div>
